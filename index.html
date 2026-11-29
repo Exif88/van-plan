@@ -69,7 +69,7 @@ main.wrap { padding-block: 26px 56px; display: grid; gap: 22px; }
 .draw svg { display: block; width: 100%; height: auto; }
 svg text { font-family: var(--f-mono); }
 .kv { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin: 0; font-variant-numeric: tabular-nums; }
-.kv dt { color: var(--muted); } .kv dd { margin: 0; text-align: right; font-weight: 800; }
+.kv dt { color: var(--muted); } .kv dd { margin: 0; text-align: right; font-weight: 800; min-width: 0; overflow-wrap: anywhere; padding-right: 2px; }
 ul.tight { margin: 0; padding-left: 20px; display: grid; gap: 5px; }
 blockquote { margin: 0; padding: 10px 14px; background: var(--cream); border-radius: 12px; font-size: 14px; }
 blockquote cite { display: block; margin-top: 6px; font-style: normal; color: var(--muted); font-size: 12px; }
@@ -166,6 +166,10 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; color: va
 .row.hd { border-top: 0; font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); font-weight: 800; padding-top: 0; }
 .row .nm { font-weight: 800; min-width: 0; } .row .dt { color: var(--muted); min-width: 0; } .row .r { text-align: right; font-variant-numeric: tabular-nums; }
 .order .row { grid-template-columns: 84px minmax(0, 1fr) 100px; }
+.cmp { min-width: 560px; } .cmp .row { grid-template-columns: 170px minmax(0, 1fr) minmax(0, 1fr); align-items: start; }
+.cmp .k2 { color: var(--muted); font-weight: 700; }
+@media (max-width: 700px) { .cmp { min-width: 0; } .cmp .row { grid-template-columns: 82px minmax(0, 1fr) minmax(0, 1fr); gap: 8px; font-size: 12.5px; } }
+.calls { gap: 8px; } .calls li { padding-left: 4px; }
 .parts .row { grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1.3fr) 84px; }
 .shop .row { grid-template-columns: 92px minmax(0, 1fr) minmax(0, 1fr) 110px 48px 90px; }
 .shop .row.sum { font-weight: 800; border-top: 3px solid var(--brown); }
@@ -460,30 +464,65 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
         <h2>Decided</h2>
         <ul class="list">
           <li><span class="ic done"></span><span>The house battery charges from the sun and also while driving.</span></li>
+          <li><span class="ic done"></span><span>We buy a new, bigger house battery.</span></li>
+          <li><span class="ic done"></span><span>Used in summer and winter: the battery must cope with heat and cold.</span></li>
+          <li><span class="ic done"></span><span>On the battery: the Dometic CFX5 45 fridge, laptops for working, lights, phones, water pump.</span></li>
           <li><span class="ic done"></span><span>The van's own starter battery at the front is not part of this. It stays as it is.</span></li>
         </ul>
       </section>
       <section class="card">
         <h2>Open</h2>
         <ul class="list">
-          <li><span class="ic open"></span><span>House battery: a new one and sell the Liontron (Alex), or keep the Liontron as a backup or alongside (Dani).</span></li>
-          <li><span class="ic open"></span><span>Water kettle on board? (Mentioned as a maybe.)</span></li>
+          <li><span class="ic open"></span><span>Which new battery: Unitura 314 Ah or Südbatterie GM 180 Ah.</span></li>
+          <li><span class="ic open"></span><span>Liontron 100 Ah: sell it (Alex) or keep it as a swap-in backup (Dani).</span></li>
+          <li><span class="ic open"></span><span>Heating: something that runs on gas.</span></li>
+          <li><span class="ic open"></span><span>Plug-in charging at campsites: not sure yet.</span></li>
+          <li><span class="ic open"></span><span>Water kettle on board? (A maybe.)</span></li>
         </ul>
       </section>
       <section class="card">
-        <h2>In the old van today</h2>
+        <h2>From the old van</h2>
         <dl class="kv">
-          <dt>Battery</dt><dd>Liontron LiFePO4 12.8 V 100 Ah</dd>
-          <dt>Solar</dt><dd>2 × 160 W mono</dd>
+          <dt>Fridge (comes over)</dt><dd>Dometic CFX5 45, 46 l</dd>
+          <dt>Battery</dt><dd>Liontron LiFePO4 100 Ah</dd>
+          <dt>Solar (comes over)</dt><dd>2 × 160 W mono</dd>
           <dt>Inverter</dt><dd>600 W, pure sine</dd>
           <dt>Charger (“converter”)</dt><dd>model ?</dd>
-          <dt>Solar charger</dt><dd>autosolar MPPT, ML2430 (30 A) or ML2440 (40 A)</dd>
         </dl>
       </section>
     </div>
     <section class="card">
-      <h2>The plan</h2>
-      <p class="sub">Being worked out with Dani. Every decision lands here and in the journal.</p>
+      <div class="ch"><h2>The two batteries</h2><span class="sub">From autosolar.ch and the datasheets, 29.11.</span></div>
+      <div class="draw"><div class="rows cmp">
+        <div class="row hd"><span></span><span>Unitura 314 Ah (autosolar's own)</span><span>Südbatterie GM 180 Ah</span></div>
+        <div class="row"><span class="k2">Price now</span><span class="nm">CHF 999 <small class="sub">(was 1'099)</small></span><span class="nm">CHF 1'399 <small class="sub">(was 1'499)</small></span></div>
+        <div class="row"><span class="k2">Energy</span><span>314 Ah · 4.0 kWh</span><span>180 Ah · 2.3 kWh</span></div>
+        <div class="row"><span class="k2">Price per kWh</span><span>CHF 249</span><span>CHF 607</span></div>
+        <div class="row"><span class="k2">Size (L × W × H)</span><span>410 × 328 × 206 mm</span><span>353 × 175 × 190 mm (car-battery size)</span></div>
+        <div class="row"><span class="k2">Weight</span><span>31 kg</span><span>15.5 kg</span></div>
+        <div class="row"><span class="k2">Charging in the cold</span><span>Built-in heater warms the cells; charges at 0–55 °C</span><span>Listed for charging at −30 to 65 °C; no heater mentioned</span></div>
+        <div class="row"><span class="k2">Where it can sit</span><span>Dry, inside only (IP30), upright</span><span>Splash-proof (IP65)</span></div>
+        <div class="row"><span class="k2">App</span><span>WLAN + Bluetooth</span><span>Bluetooth</span></div>
+        <div class="row"><span class="k2">Lifetime</span><span>8000 cycles (at 80 %)</span><span>not stated</span></div>
+        <div class="row"><span class="k2">Warranty</span><span>2 years, AutoSolar AG</span><span>not stated</span></div>
+        <div class="row"><span class="k2">Max. current</span><span>200 A</span><span>200 A</span></div>
+      </div></div>
+      <p class="note">Sources: <a href="https://autosolar.ch/de/batterien/1118-batterie-12v-314ah-lifepo4-7640429998545.html">Unitura 314 Ah</a> (and its datasheet) · <a href="https://autosolar.ch/de/lithiumbatterien/1161-lifepo4-batterie-suedbatterie-gm-12-8v-180ah-2304wh.html">Südbatterie GM 180 Ah</a> (and its datasheet).</p>
+    </section>
+    <section class="card">
+      <div class="ch"><h2>Questions for the call with autosolar.ch</h2><span class="sub">Mon 30.11. · 044 999 01 01</span></div>
+      <ol class="tight calls">
+        <li>Until when do the Black Friday prices run? Can you hold the price for a few days while we decide?</li>
+        <li>Which of the two would you put in a Ducato camper that we use in summer and in winter? Why?</li>
+        <li>The Südbatterie says it charges down to −30 °C, without a heater. Is that right, or does it need warmth to charge in winter?</li>
+        <li>How long is the warranty on each? If it breaks, who handles it, and how long are we without a battery?</li>
+        <li>The Unitura is 31 kg and must stand upright in the dry. Do other customers fit it in a Ducato? Where does it usually go?</li>
+        <li>Can we keep our old Liontron 100 Ah in the van as a backup without it harming the new battery? What's the simplest safe way?</li>
+        <li>Do you take used batteries like our Liontron in part exchange, or do you know who buys them?</li>
+        <li>Does the battery work with the charger and solar parts we already have, or do we need new ones?</li>
+        <li>Is there a set price for the battery together with the parts for charging while driving?</li>
+        <li>Can we pick it up in Oetwil am See, and can we return it if it doesn't fit?</li>
+      </ol>
     </section>
   </section>
 
@@ -577,7 +616,14 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     { t: "Roof order: electric fan · 2 panels · window", a: "roof", kind: "decision", s: "done", date: "2026-11-29" },
     { t: "No cross member is cut", a: "roof", kind: "decision", s: "done", date: "2026-11-29" },
     { t: "House battery also charges while driving", a: "power", kind: "decision", s: "done", date: "2026-11-29" },
-    { t: "House battery: a new one and sell the Liontron (Alex), or keep the Liontron as a backup or alongside (Dani)", a: "power", kind: "decision", s: "decide", who: "b" },
+    { t: "We buy a new, bigger house battery", a: "power", kind: "decision", s: "done", date: "2026-11-29" },
+    { t: "Fridge: the Dometic CFX5 45 from the old van comes over", a: "power", kind: "decision", s: "done", date: "2026-11-29" },
+    { t: "Used in summer and winter: the battery must cope with heat and cold", a: "power", kind: "decision", s: "done", date: "2026-11-29" },
+    { t: "Which new battery: Unitura 314 Ah or Südbatterie GM 180 Ah", a: "power", kind: "decision", s: "decide", who: "b" },
+    { t: "Liontron 100 Ah: sell it (Alex) or keep it as a swap-in backup (Dani)", a: "power", kind: "decision", s: "decide", who: "b" },
+    { t: "Heating: something that runs on gas", a: "power", kind: "decision", s: "decide" },
+    { t: "Plug-in charging at campsites (shore power)", a: "power", kind: "decision", s: "decide" },
+    { t: "Call autosolar.ch about the battery (Mon 30.11.)", a: "power", s: "check", who: "d" },
     { t: "Which electric roof fan with ventilator", a: "roof", kind: "decision", s: "decide" },
     { t: "Water kettle on board?", a: "power", kind: "decision", s: "decide" },
     { t: "Old van: what moves over, what we sell, what we scrap", a: "old", kind: "decision", s: "decide", who: "b" },
@@ -586,11 +632,12 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
   const SHOP = [ // status (buy · bought · decide), item, area, source, qty, unit price CHF (null = unknown)
     ["buy", "MPK VisionStar L Pro 70 × 50", "window", "?", 1, null],
     ["buy", "Electric roof fan with ventilator", "roof", "?", 1, null],
-    ["decide", "New house battery", "power", "autosolar.ch", 1, null],
+    ["decide", "New house battery (Unitura 314 Ah or Südbatterie GM 180 Ah)", "power", "autosolar.ch", 1, null],
   ];
   const PARTS = [ // status, part, note, price paid
     ["move", "2 × AutoSolar 160 W mono panel", "Back on the new roof, between fan and window", "320"],
-    ["decide", "Liontron LiFePO4 12.8 V 100 Ah", "Alex: sell it · Dani: keep as backup or alongside", "–"],
+    ["move", "Dometic CFX5 45 compressor cool box (46 l, 12/24 V)", "Our fridge in the new van", "?"],
+    ["decide", "Liontron LiFePO4 12.8 V 100 Ah", "Alex: sell it · Dani: keep as a swap-in backup", "–"],
     ["open", "Inverter 600 W, 12 V → 230 V pure sine", "", "270"],
     ["open", "2 × solar spoiler mount, white", "", "153"],
     ["open", "MC4 Y-cable set", "", "32"],
@@ -599,6 +646,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     ["not reused", "Roof window 50 × 50", "The new van gets the 70 × 50 and an electric fan", "–"],
   ];
   const JOURNAL = [ // newest first; img = file in img/
+    { date: "2026-11-29", a: "power", title: "A new battery, two candidates", text: "We go for a new, bigger house battery for more capacity. On the shortlist: autosolar's own Unitura 314 Ah and the Südbatterie GM 180 Ah that Alex found. Dani calls autosolar.ch on Monday. The fridge, a Dometic CFX5 45, comes over from the old van." },
     { date: "2026-11-29", a: "old", title: "Found: the solar charge controller", text: "An autosolar MPPT charge controller, model ML2430 (30 A) or ML2440 (40 A). 12 or 24 V battery, solar up to 100 V. Whether it moves over is still open.", img: "mppt" },
     { date: "2026-11-29", title: "Messages are live", text: "The Messages tab writes to our own little database: who's writing, to-do / idea / change / note, where in the van, and a photo. No account needed, just the van code." },
     { date: "2026-11-29", title: "The page gets its look: retro 70s", text: "Start page with the mission board, the van map and this journal. Picked from ten styles." },
