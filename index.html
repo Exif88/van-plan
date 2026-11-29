@@ -215,6 +215,45 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; color: va
 .ptab b { display: block; font-weight: 800; } .ptab small { color: var(--muted); font-size: 12.5px; }
 .ptab .pr.ours { background: #fdf0d4; margin: 0 -10px; padding-inline: 10px; border-radius: 10px; }
 @media (max-width: 520px) { .ptab .pr { grid-template-columns: minmax(0, 1fr) 132px 40px; } .ptab .r.mono { font-size: 12px; } .ptab .kg { display: none; } }
+/* how our power works: two halves, CEO-simple (29.11.) */
+.pw-views { max-width: 640px; }
+@media (max-width: 600px) { .pw-long { display: none; } }
+.pw-two { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 26px; align-items: center; }
+@media (max-width: 1050px) { .pw-two { grid-template-columns: minmax(0, 1fr); gap: 16px; } }
+.pw-pane { display: grid; gap: 16px; }
+.pw-pane[hidden] { display: none; }
+.pw-points { margin: 0; padding: 0; list-style: none; counter-reset: pw; display: grid; gap: 12px; }
+.pw-points li { counter-increment: pw; position: relative; padding-left: 46px; min-height: 32px; font-size: 15px; line-height: 1.45; }
+.pw-points li::before { content: counter(pw); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--mustard); border: 2px solid var(--brown); font: 400 15px var(--f-head); }
+.pw svg text { font-family: var(--f-body); }
+.pw-points li b { display: block; }
+.pwt { display: inline-block; margin-top: 4px; font-size: 11.5px; font-weight: 800; padding: 1px 9px; border-radius: 99px; white-space: nowrap; }
+.pwt.ok { background: var(--olive); color: #fff; }
+.pwt.cl { background: #eaf4f7; color: #2f6f8a; border: 1.5px solid #8cc3d9; white-space: normal; }
+.pw-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 760px) { .pw-strip { grid-template-columns: 1fr; } }
+.pw-strip div { background: #fff2d8; border-radius: 14px; padding: 10px 14px; display: grid; gap: 2px; font-size: 14px; }
+.pw-strip b { font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; color: var(--rust); }
+.pw-more { border: 2px solid var(--line2); border-radius: 14px; padding: 10px 14px; }
+.pw-more[open] { display: grid; gap: 10px; }
+.pw-more summary { cursor: pointer; font-weight: 800; }
+.pw-more p { font-size: 14px; }
+.pw-pc { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 760px) { .pw-pc { grid-template-columns: 1fr; } }
+.pw-pc > div { border: 2px solid var(--line2); border-radius: 14px; padding: 10px 12px; display: grid; gap: 6px; align-content: start; }
+.pw-pc > div.rec { border-color: var(--olive); }
+.pw-pc h3 small { font-size: 12px; color: var(--muted); font-weight: 700; margin-left: 6px; }
+.pw-pc .rec h3 small { color: var(--olive); }
+.pw-pc ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 5px; }
+.pw-pc li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 8px; font-size: 14px; }
+.pw-pc li::before { width: 18px; height: 18px; border-radius: 5px; display: grid; place-items: center; color: #fff; font-weight: 800; font-size: 13px; margin-top: 2px; }
+.pw-pc li.p::before { content: "+"; background: var(--olive); } .pw-pc li.m::before { content: "−"; background: var(--rust); }
+.pw-abc { display: grid; }
+.pw-abc div { display: grid; grid-template-columns: 190px minmax(0, 1fr) 120px; gap: 12px; align-items: start; padding: 8px 6px; border-top: 2px solid var(--line); font-size: 14px; border-radius: 10px; }
+.pw-abc div.rec { background: #f1f0dc; }
+.pw-abc i { font-style: normal; justify-self: end; font-size: 12px; font-weight: 800; padding: 1px 9px; border-radius: 99px; border: 2px solid currentColor; white-space: nowrap; }
+.pw-abc i.no { color: var(--rust); } .pw-abc i.mid { color: var(--orange); } .pw-abc i.ok { color: var(--olive); }
+@media (max-width: 700px) { .pw-abc div { grid-template-columns: minmax(0, 1fr) auto; } .pw-abc span { grid-column: 1 / -1; grid-row: 2; } }
 /* rear bay: one card, five build steps, from above or from the side (picked 29.11., window-bay v2 A) */
 .bay-views { display: grid; grid-template-columns: 1fr 1fr; border: 3px solid var(--brown); border-radius: 16px; overflow: hidden; }
 .bay-views button { all: unset; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 14px; font-weight: 800; font-size: 17px; color: var(--muted); white-space: nowrap; min-width: 0; }
@@ -515,6 +554,147 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
 
   <!-- ================= ELECTRICS ================= -->
   <section class="view" id="v-electrics" hidden>
+    <!-- How our power works: two halves, CEO-simple (29.11., from the charger and inside-power pages) -->
+    <section class="card pw" id="pw-card">
+      <div class="ch"><h2>How our power works</h2><span class="sub">Two halves: filling the battery, and using what's in it</span></div>
+      <div class="bay-views pw-views">
+        <button type="button" data-pw="fill" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.2 4.2l2.8 2.8M17 17l2.8 2.8M4.2 19.8 7 17M17 7l2.8-2.8" stroke="currentColor" stroke-width="2"/></svg>1 · Filling<span class="pw-long"> the battery</span></button>
+        <button type="button" data-pw="use"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg>2 · Using<span class="pw-long"> the power</span></button>
+      </div>
+
+      <!-- ===== 1 FILLING ===== -->
+      <div class="pw-pane" data-pw-pane="fill">
+        <div class="pw-two">
+          <div class="draw"><svg viewBox="0 0 900 300" role="img" aria-label="Sun, engine and campsite fill the house battery through their own charger">
+            <g font-family="Nunito, sans-serif">
+              <!-- sun row -->
+              <circle cx="52" cy="58" r="20" fill="#f2b705"/><g stroke="#f2b705" stroke-width="4" stroke-linecap="round"><path d="M52 24v-8M52 100v-8M18 58h-8M94 58h-8M28 34l-6-6M82 88l-6-6M28 82l-6 6M82 34l6-6"/></g>
+              <text x="110" y="52" font-size="19" font-weight="800" fill="#3b2314">Sun</text><text x="110" y="74" font-size="14" fill="#8a6a4e">2 panels on the roof</text>
+              <path d="M250 58 H330" stroke="#3b2314" stroke-width="4"/><path d="M326 50 l10 8 -10 8" fill="#3b2314"/>
+              <rect x="340" y="28" width="230" height="60" rx="14" fill="#fff7e6" stroke="#3b2314" stroke-width="3"/>
+              <text x="360" y="54" font-size="17" font-weight="800" fill="#3b2314">Solar charger</text><text x="360" y="76" font-size="14" fill="#6f8f3a" font-weight="800">we have it</text>
+              <!-- engine row -->
+              <path d="M18 160 v-18 q0-8 8-12 l16-8 h44 q8 0 8 8 v30z" fill="#f2c230" stroke="#7a3a1e" stroke-width="3"/><circle cx="36" cy="162" r="7" fill="#2b1a10"/><circle cx="80" cy="162" r="7" fill="#2b1a10"/>
+              <text x="110" y="146" font-size="19" font-weight="800" fill="#3b2314">Engine</text><text x="110" y="168" font-size="14" fill="#8a6a4e">while we drive</text>
+              <path d="M250 152 H330" stroke="#3b2314" stroke-width="4"/><path d="M326 144 l10 8 -10 8" fill="#3b2314"/>
+              <rect x="340" y="122" width="230" height="60" rx="14" fill="#fff7e6" stroke="#3b2314" stroke-width="3"/>
+              <text x="360" y="148" font-size="17" font-weight="800" fill="#3b2314">Booster</text><text x="360" y="170" font-size="14" fill="#e8892b" font-weight="800">to buy, ~CHF 189</text>
+              <!-- campsite row -->
+              <g opacity=".6"><path d="M40 228 v-14 M64 228 v-14 M30 228 h44 v14 a22 22 0 0 1 -44 0z M52 264 v14" stroke="#3b2314" stroke-width="4" fill="none" stroke-linecap="round"/>
+              <text x="110" y="240" font-size="19" font-weight="800" fill="#3b2314">Campsite</text><text x="110" y="262" font-size="14" fill="#8a6a4e">plug-in, maybe</text>
+              <path d="M250 246 H330" stroke="#3b2314" stroke-width="4" stroke-dasharray="8 6"/>
+              <rect x="340" y="216" width="230" height="60" rx="14" fill="none" stroke="#3b2314" stroke-width="3" stroke-dasharray="8 6"/>
+              <text x="360" y="242" font-size="17" font-weight="800" fill="#3b2314">Charger</text><text x="360" y="264" font-size="14" fill="#8a6a4e" font-weight="800">only if we want it</text></g>
+              <!-- to battery -->
+              <path d="M570 58 C 640 58, 640 130, 690 140 M570 152 H690 M570 246 C 640 246, 640 170, 690 164" stroke="#c4452a" stroke-width="5" fill="none"/>
+              <rect x="690" y="92" width="190" height="120" rx="16" fill="#2b2b2b" stroke="#3b2314" stroke-width="3"/>
+              <rect x="712" y="80" width="30" height="14" rx="3" fill="#c4452a"/><rect x="828" y="80" width="30" height="14" rx="3" fill="#3b2314"/>
+              <text x="785" y="146" text-anchor="middle" font-size="18" font-weight="800" fill="#f2b705">HOUSE</text><text x="785" y="170" text-anchor="middle" font-size="18" font-weight="800" fill="#f2b705">BATTERY</text>
+              <text x="785" y="194" text-anchor="middle" font-size="13" fill="#e3cfae">new, bigger</text>
+            </g>
+          </svg></div>
+          <ol class="pw-points">
+            <li><b>The sun fills the battery through the solar charger from the old van.</b> It's big enough, so we keep it. <span class="pwt ok">Decided</span></li>
+            <li><b>While we drive, the engine fills it too.</b> That needs one small extra box, a booster. <span class="pwt ok">Decided</span> <span class="pwt cl">Claude suggests: Unitura 30 A, CHF 189</span></li>
+            <li><b>A bigger battery changes nothing here.</b> It just takes a bit longer to fill.</li>
+            <li><b>Wire the two panels one after the other.</b> Then they keep charging on hot days and start earlier on grey mornings. <span class="pwt cl">Claude suggests</span></li>
+          </ol>
+        </div>
+        <div class="pw-strip">
+          <div><b>We have</b><span>Solar charger ML2430, 2 panels</span></div>
+          <div><b>To buy</b><span>Booster for driving</span></div>
+          <div><b>Still open</b><span>Charging at campsites? Ask autosolar which booster</span></div>
+        </div>
+        <details class="pw-more">
+          <summary>Panels side by side or one after the other?</summary>
+          <p>Hot panels give less voltage. In full sun a panel is about 30 °C hotter than the air. The solar charger needs the panels a little above the battery to keep charging.</p>
+          <div class="pw-pc">
+            <div><h3>Side by side <small>like the old van</small></h3><ul>
+              <li class="p">If one panel is in the shade, the other still works fully.</li>
+              <li class="p">If one panel breaks, the other keeps going.</li>
+              <li class="m">From about 40 °C (Spain, Morocco) the last bit of charging slows down.</li>
+              <li class="m">Starts later on grey mornings and in winter.</li></ul></div>
+            <div class="rec"><h3>One after the other <small>Claude suggests</small></h3><ul>
+              <li class="p">Keeps charging even at 50 °C, starts earlier when it's grey.</li>
+              <li class="p">Thinner cable, less power lost on the way, fewer plugs on the roof.</li>
+              <li class="m">Shade on one panel slows both down a bit.</li>
+              <li class="m">If one panel breaks, both stop.</li></ul></div>
+          </div>
+          <p class="note">Our roof has little shade, so one after the other wins. Numbers: the solar charger needs about 16 V near full; side by side the panels give ~16 V at 40 °C air, one after the other ~32 V.</p>
+        </details>
+      </div>
+
+      <!-- ===== 2 USING ===== -->
+      <div class="pw-pane" data-pw-pane="use" hidden>
+        <div class="pw-two">
+          <div class="draw"><svg viewBox="0 0 900 330" role="img" aria-label="From the battery through a safety corner to a fuse box for the 12 V things and to the inverter for 230 V">
+            <g font-family="Nunito, sans-serif">
+              <rect x="10" y="115" width="160" height="110" rx="16" fill="#2b2b2b" stroke="#3b2314" stroke-width="3"/>
+              <rect x="28" y="103" width="28" height="14" rx="3" fill="#c4452a"/><rect x="124" y="103" width="28" height="14" rx="3" fill="#3b2314"/>
+              <text x="90" y="166" text-anchor="middle" font-size="17" font-weight="800" fill="#f2b705">HOUSE</text><text x="90" y="190" text-anchor="middle" font-size="17" font-weight="800" fill="#f2b705">BATTERY</text>
+              <path d="M170 170 H215" stroke="#c4452a" stroke-width="5"/>
+              <rect x="215" y="120" width="170" height="100" rx="14" fill="#fff7e6" stroke="#3b2314" stroke-width="3"/>
+              <text x="300" y="150" text-anchor="middle" font-size="16" font-weight="800" fill="#3b2314">Safety corner</text>
+              <text x="300" y="174" text-anchor="middle" font-size="13" fill="#8a6a4e">main fuse, main switch,</text><text x="300" y="194" text-anchor="middle" font-size="13" fill="#8a6a4e">cut-off before empty</text>
+              <!-- 230 V road -->
+              <path d="M385 150 C 420 150, 420 70, 455 70" stroke="#7a3a1e" stroke-width="5" fill="none"/>
+              <rect x="455" y="30" width="190" height="80" rx="14" fill="#fff7e6" stroke="#7a3a1e" stroke-width="3"/>
+              <text x="550" y="60" text-anchor="middle" font-size="16" font-weight="800" fill="#7a3a1e">Inverter → 230 V</text>
+              <text x="550" y="84" text-anchor="middle" font-size="13" fill="#8a6a4e">on only when needed</text>
+              <path d="M645 70 H690" stroke="#7a3a1e" stroke-width="5"/>
+              <rect x="690" y="40" width="200" height="60" rx="14" fill="#eaf4f7" stroke="#2f6f8a" stroke-width="2.5"/>
+              <text x="790" y="66" text-anchor="middle" font-size="15" font-weight="800" fill="#3b2314">Its own socket</text><text x="790" y="86" text-anchor="middle" font-size="13" fill="#8a6a4e">laptop brick, camera…</text>
+              <!-- 12 V road -->
+              <path d="M385 190 C 420 190, 420 250, 455 250" stroke="#2f6f8a" stroke-width="5" fill="none"/>
+              <rect x="455" y="205" width="190" height="90" rx="14" fill="#fff7e6" stroke="#2f6f8a" stroke-width="3"/>
+              <text x="550" y="236" text-anchor="middle" font-size="16" font-weight="800" fill="#2f6f8a">Fuse box · 12 V</text>
+              <g fill="#f2b705" stroke="#3b2314" stroke-width="1.5"><rect x="490" y="252" width="14" height="26" rx="2"/><rect x="510" y="252" width="14" height="26" rx="2"/><rect x="530" y="252" width="14" height="26" rx="2"/><rect x="550" y="252" width="14" height="26" rx="2"/><rect x="570" y="252" width="14" height="26" rx="2"/><rect x="590" y="252" width="14" height="26" rx="2"/></g>
+              <path d="M645 250 H690" stroke="#2f6f8a" stroke-width="5"/>
+              <g font-size="13" font-weight="800" fill="#3b2314">
+                <rect x="690" y="140" width="96" height="40" rx="10" fill="#fff7e6" stroke="#3b2314" stroke-width="2"/><text x="738" y="165" text-anchor="middle">Fridge</text>
+                <rect x="794" y="140" width="96" height="40" rx="10" fill="#fff7e6" stroke="#3b2314" stroke-width="2"/><text x="842" y="165" text-anchor="middle">Lights</text>
+                <rect x="690" y="188" width="96" height="40" rx="10" fill="#fff7e6" stroke="#3b2314" stroke-width="2"/><text x="738" y="213" text-anchor="middle">Pump</text>
+                <rect x="794" y="188" width="96" height="40" rx="10" fill="#fff7e6" stroke="#3b2314" stroke-width="2"/><text x="842" y="213" text-anchor="middle">Roof fan</text>
+                <rect x="690" y="236" width="96" height="40" rx="10" fill="#fff7e6" stroke="#3b2314" stroke-width="2"/><text x="738" y="261" text-anchor="middle">Heater</text>
+                <rect x="794" y="236" width="96" height="40" rx="10" fill="#eaf4f7" stroke="#2f6f8a" stroke-width="2"/><text x="842" y="261" text-anchor="middle">USB-C</text>
+                <rect x="690" y="284" width="200" height="40" rx="10" fill="#eaf4f7" stroke="#2f6f8a" stroke-width="2"/><text x="790" y="309" text-anchor="middle">Laptops on USB-C 100 W</text>
+              </g>
+            </g>
+          </svg></div>
+          <ol class="pw-points">
+            <li><b>Every cable that leaves the battery gets a fuse.</b> A cheap part that burns through before a cable can get hot. Not optional, even in the simplest setup. <span class="pwt cl">Claude suggests</span></li>
+            <li><b>Most things run straight on 12 V from one fuse box:</b> fridge, lights, pump, roof fan, heater, USB-C for the laptops. That wastes the least power. <span class="pwt cl">Claude suggests</span></li>
+            <li><b>The inverter makes normal 230 V. Switch it on only when needed:</b> just being on it uses about as much as a grey winter day brings in. Plug straight into its own socket; then no extra safety switch (FI) is needed. <span class="pwt cl">Claude suggests</span></li>
+            <li><b>Switch off before the battery has to protect itself.</b> Our old inverter only stops when the battery is already empty; that's why the Liontron ran flat. A small cut-off fixes it. <span class="pwt ok">Dani wants it</span> <span class="pwt cl">How: Claude suggests</span></li>
+          </ol>
+        </div>
+        <div class="pw-strip">
+          <div><b>We have</b><span>Inverter 600 W, fridge</span></div>
+          <div><b>To buy</b><span>Main fuse and switch, fuse box, cut-off, USB-C sockets, cables</span></div>
+          <div><b>Still open</b><span>Control panel? Campsite power? Where it all goes (Alex)</span></div>
+        </div>
+        <details class="pw-more">
+          <summary>Do we really need a fuse box?</summary>
+          <div class="pw-abc">
+            <div><b>A · Like the old van</b><span>Everything through the inverter. Doesn't fit: roof fan, heater and pump only run on 12 V, and the inverter would have to stay on day and night.</span><i class="no">no</i></div>
+            <div><b>B · A few loose fuses</b><span>One fuse in each cable. Fine for 1–3 things.</span><i class="mid">1–3 things</i></div>
+            <div class="rec"><b>C · One fuse box</b><span>All fuses in one place, one spot to look when something stops. The cables are the same work either way.</span><i class="ok">Claude suggests</i></div>
+          </div>
+          <p class="note">“The inverter has a fuse already”: it protects the inverter, not the cable to it. “Isn't the FI in the inverter?”: no, and we don't need one as long as things plug straight into the inverter's socket.</p>
+        </details>
+        <details class="pw-more">
+          <summary>What uses the most power?</summary>
+          <div class="pw-abc">
+            <div><b>Fridge</b><span>Runs day and night: the biggest user. Dometic CFX5 45: 49 W at most.</span><i class="mid">biggest</i></div>
+            <div><b>Laptops</b><span>The second biggest while we work. Straight on USB-C saves about a quarter compared with the inverter.</span><i class="mid">big</i></div>
+            <div><b>Inverter left on</b><span>7 W even with nothing plugged in.</span><i class="mid">sneaky</i></div>
+            <div><b>Lights, pump, fan, heater</b><span>Small.</span><i class="ok">small</i></div>
+            <div><b>Kettle</b><span>2000 W: too much for our 600 W inverter. Gas kettle instead (still a maybe).</span><i class="no">no</i></div>
+          </div>
+        </details>
+      </div>
+      <p class="note">Simple version of Claude's two notes pages (charging side, inside power), 29.11. Tags show what's decided and what's only Claude's suggestion. Details in docs/electrical.md.</p>
+    </section>
     <div class="cols three">
       <section class="card">
         <h2>Decided</h2>
@@ -718,6 +898,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     ["not reused", "Roof window 50 × 50", "The new van gets the 70 × 50 and an electric fan", "–"],
   ];
   const JOURNAL = [ // newest first; img = file in img/
+    { date: "2026-11-29", a: "power", title: "How our power works, in simple words", text: "The Battery & electrics tab now starts with the two halves: filling the battery (sun, engine, maybe campsite) and using the power (fuses, 12 V, 230 V). Tags show what we decided and what is only Claude's suggestion." },
     { date: "2026-11-29", a: "power", title: "The ML2430 stays", text: "No money where we don't have to spend it: the ML2430 from the old van keeps charging from the sun, unless autosolar advises against it on Monday. It is already set to LiFePO4. For charging while driving we ask autosolar which booster they recommend." },
     { date: "2026-11-29", a: "power", title: "Solar charger: it's the ML2430", text: "The type sticker says ML2430: 30 A, up to 400 W of solar at 12 V. It charged the Liontron fine. The red fault light in the photo was from a day the battery had run empty and the Liontron switched itself off to protect itself. Fixed now, but it should cut off before that happens." },
     { date: "2026-11-29", a: "roof", title: "Our panels: SOLTURA 160 Pro All-Black", text: "Dani thinks the two 160 W panels from the old van are autosolar's SOLTURA 160 Pro All-Black: 1215 × 680 × 35 mm, 9 kg (we plan with 680, the safe side). Shorter across than we guessed; ~159 mm stay free in front of the window. Still to measure one." },
@@ -1150,6 +1331,13 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     if (v === "messages") Msg.open();
   }
   window.addEventListener("hashchange", () => { show(); window.scrollTo(0, 0); }); show(); Msg.count();
+  /* how our power works: switch between the two halves */
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-pw]"); if (!b) return;
+    const card = b.closest("#pw-card");
+    card.querySelectorAll("[data-pw]").forEach(x => x.classList.toggle("on", x === b));
+    card.querySelectorAll("[data-pw-pane]").forEach(x => { x.hidden = x.dataset.pwPane !== b.dataset.pw; });
+  });
 })();
 </script>
 
