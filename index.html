@@ -691,12 +691,9 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     { t: "Old van: what moves over, what we sell, what we scrap", a: "old", kind: "decision", s: "decide", who: "b" },
   ];
   // Solar panels on the roof. Dani thinks the old van's two are this autosolar model (29.11.); sure = measured.
-  const PANEL = { name: "SOLTURA 160 Pro All-Black", along: 670, across: 1215, thick: 35, kg: 9, chf: 129, sure: false,
+  // autosolar lists the width as 670 and as 680: we plan with 680, the safe side (Dani, 29.11.).
+  const PANEL = { name: "SOLTURA 160 Pro All-Black", along: 680, across: 1215, thick: 35, kg: 9, chf: 129, sure: false,
     src: "https://autosolar.ch/de/verschiedene-solarpanels/823-soltura-160w-pro-line-solarpanel-von-autosolar-7640429997135.html" };
-  const PANEL_OTHERS = [ // other 160 W panels autosolar.ch lists (29.11.), for comparison only
-    { name: "SOLTURA 160 Pro semiflexible", note: "other type, 3 mm thin", along: 540, across: 1550, thick: 3, kg: 5, chf: 199,
-      src: "https://autosolar.ch/de/verschiedene-solarpanels/883-soltura-160w-pro-semiflexibles-solarpanel-mit-alukern-autosolar-7640429997081.html" },
-  ];
   const WINDOW_STEPS = []; // build steps, once agreed: { t, d, done }
   const SHOP = [ // status (buy · bought · decide), item, area, source, qty, unit price CHF (null = unknown)
     ["buy", "MPK VisionStar L Pro 70 × 50", "window", "?", 1, null],
@@ -716,7 +713,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
   ];
   const JOURNAL = [ // newest first; img = file in img/
     { date: "2026-11-29", a: "power", title: "Solar charger: it's the ML2430", text: "The type sticker says ML2430: 30 A, up to 400 W of solar at 12 V. It charged the Liontron fine. The red fault light in the photo was from a day the battery had run empty and the Liontron switched itself off to protect itself. Fixed now, but it should cut off before that happens." },
-    { date: "2026-11-29", a: "roof", title: "Our panels: SOLTURA 160 Pro All-Black", text: "Dani thinks the two 160 W panels from the old van are autosolar's SOLTURA 160 Pro All-Black: 1215 × 670 × 35 mm, 9 kg. Smaller than we guessed, so ~179 mm stay free in front of the window. Still to measure one." },
+    { date: "2026-11-29", a: "roof", title: "Our panels: SOLTURA 160 Pro All-Black", text: "Dani thinks the two 160 W panels from the old van are autosolar's SOLTURA 160 Pro All-Black: 1215 × 680 × 35 mm, 9 kg (we plan with 680, the safe side). Shorter across than we guessed; ~159 mm stay free in front of the window. Still to measure one." },
     { date: "2026-11-29", a: "power", title: "A new battery, two candidates", text: "We go for a new, bigger house battery for more capacity. On the shortlist: autosolar's own Unitura 314 Ah and the Südbatterie GM 180 Ah that Alex found. Dani calls autosolar.ch on Monday. The fridge, a Dometic CFX5 45, comes over from the old van." },
     { date: "2026-11-29", a: "old", title: "Found: the solar charge controller", text: "An autosolar MPPT charge controller, model ML2430 (30 A) or ML2440 (40 A). 12 or 24 V battery, solar up to 100 V. Whether it moves over is still open.", img: "mppt" },
     { date: "2026-11-29", title: "Messages are live", text: "The Messages tab writes to our own little database: who's writing, to-do / idea / change / note, where in the van, and a photo. No account needed, just the van code." },
@@ -930,12 +927,12 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     tag(340, MID - 360, "hood: measure");
     // side card
     $("roof-back").textContent = "~" + back;
-    const row = (p, ours) => `<div class="pr${ours ? " ours" : ""}"><span><b>${esc(p.name)}</b><small>${ours ? "ours, Dani thinks" : esc(p.note)} · <a href="${p.src}" target="_blank" rel="noopener">autosolar.ch</a></small></span>` +
+    const row = (p, ours) => `<div class="pr${ours ? " ours" : ""}"><span><b>${esc(p.name)}</b><small>ours, Dani thinks · <a href="${p.src}" target="_blank" rel="noopener">autosolar.ch</a></small></span>` +
       `<span class="r mono">${p.across} × ${p.along} × ${p.thick}</span><span class="r kg">${p.kg}</span><span class="r">${p.chf}</span></div>`;
     $("roof-panels").innerHTML = `<div class="pr hd"><span>Panel</span><span class="r">Size mm</span><span class="r kg">kg</span><span class="r">CHF</span></div>` +
-      row(PANEL, true) + PANEL_OTHERS.map(p => row(p, false)).join("");
+      row(PANEL, true);
     $("roof-panel-note").textContent = `Dani thinks the old van's two “AutoSolar 160 Watt Solarpanel” (CHF 160 each back then) are the ${PANEL.name}. ` +
-      `autosolar lists it as ${PANEL.across} × ${PANEL.along}; one line on the same page says ${PANEL.along + 10}, which would leave ~${back - 20} mm at the back. Measure one before gluing.`;
+      `autosolar lists its width as 670 and as ${PANEL.along}; we plan with ${PANEL.along} to be on the safe side. Measure one before gluing.`;
   })();
 
   /* ---------- rear bay: five build steps, from above or from the side (picked 29.11., window-bay v2 A) ----------
