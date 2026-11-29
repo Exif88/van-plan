@@ -477,6 +477,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
           <dt>Solar</dt><dd>2 × 160 W mono</dd>
           <dt>Inverter</dt><dd>600 W, pure sine</dd>
           <dt>Charger (“converter”)</dt><dd>model ?</dd>
+          <dt>Solar charger</dt><dd>autosolar MPPT, ML2430 (30 A) or ML2440 (40 A)</dd>
         </dl>
       </section>
     </div>
@@ -593,10 +594,12 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     ["open", "Inverter 600 W, 12 V → 230 V pure sine", "", "270"],
     ["open", "2 × solar spoiler mount, white", "", "153"],
     ["open", "MC4 Y-cable set", "", "32"],
+    ["open", "Solar charge controller: autosolar MPPT ML2430 (30 A) or ML2440 (40 A)", "12 / 24 V battery, solar up to 100 V. Which of the two: type sticker on the side", "?"],
     ["open", "Battery charger (the “converter”)", "Model not known yet", "?"],
     ["not reused", "Roof window 50 × 50", "The new van gets the 70 × 50 and an electric fan", "–"],
   ];
   const JOURNAL = [ // newest first; img = file in img/
+    { date: "2026-11-29", a: "old", title: "Found: the solar charge controller", text: "An autosolar MPPT charge controller, model ML2430 (30 A) or ML2440 (40 A). 12 or 24 V battery, solar up to 100 V. Whether it moves over is still open.", img: "mppt" },
     { date: "2026-11-29", title: "Messages are live", text: "The Messages tab writes to our own little database: who's writing, to-do / idea / change / note, where in the van, and a photo. No account needed, just the van code." },
     { date: "2026-11-29", title: "The page gets its look: retro 70s", text: "Start page with the mission board, the van map and this journal. Picked from ten styles." },
     { date: "2026-11-29", a: "power", title: "Charging while driving: yes", text: "The house battery also charges from the engine while we drive, not only from the sun." },
