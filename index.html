@@ -6,6 +6,7 @@
 <style>body{margin:0}img{max-width:100%}</style>
 </head>
 <body>
+<meta charset="utf-8">
 <title>Ducato Camper Plan</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -180,7 +181,45 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; color: va
 .opt { display: grid; gap: 6px; padding: 14px; border: 2px solid var(--line2); border-radius: 16px; align-content: start; }
 .opt.rec { border-color: var(--olive); } .opt .pill { justify-self: start; }
 .msgcta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; text-decoration: none; color: inherit; background: #fff2d8; border-style: dashed; border-color: var(--orange); }
-#giscus-box { min-height: 200px; }
+.msgs { display: grid; grid-template-columns: minmax(340px, 1fr) minmax(0, 1.6fr); gap: 22px; align-items: start; }
+@media (max-width: 1000px) { .msgs { grid-template-columns: 1fr; } }
+.composer { position: sticky; top: 110px; }
+@media (max-width: 1000px) { .composer { position: static; } }
+.fl { display: grid; gap: 6px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { all: unset; cursor: pointer; font-weight: 800; font-size: 13px; padding: 5px 12px; border-radius: 99px; border: 2px solid var(--line2); background: var(--paper); display: inline-flex; align-items: center; gap: 6px; }
+.seg button i { width: 9px; height: 9px; border-radius: 50%; background: var(--c, var(--muted)); }
+.seg button.on { background: var(--brown); color: var(--cream); border-color: var(--brown); }
+.seg button:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.seg.small button { font-size: 12px; padding: 4px 10px; }
+#msg-form, #msg-lock { display: grid; gap: 14px; }
+#msg-form[hidden], #msg-lock[hidden] { display: none; }
+textarea, .lock input { font: 500 15px var(--f-body); color: var(--brown); background: #fffdf6; border: 2px solid var(--brown); border-radius: 14px; padding: 10px 12px; width: 100%; box-sizing: border-box; resize: vertical; }
+textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-offset: 1px; }
+.lockrow { display: flex; gap: 8px; } .lockrow input { flex: 1; min-width: 0; }
+.err { color: var(--rust); font-weight: 800; font-size: 14px; }
+.photo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.photo-btn { cursor: pointer; font-weight: 800; font-size: 14px; padding: 8px 14px; border-radius: 99px; border: 2px dashed var(--brown); background: #fff2d8; }
+.thumb { position: relative; width: 64px; height: 64px; border-radius: 10px; overflow: hidden; border: 2px solid var(--brown); }
+.thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.thumb button { all: unset; cursor: pointer; position: absolute; top: 2px; right: 2px; width: 20px; height: 20px; border-radius: 50%; background: var(--brown); color: var(--cream); text-align: center; line-height: 19px; font-weight: 800; }
+.btn.post { margin-left: auto; cursor: pointer; }
+.btn.post:disabled { opacity: .5; cursor: wait; }
+.status { font-size: 14px; color: var(--muted); min-height: 1.2em; }
+.feed { display: grid; gap: 14px; min-width: 0; }
+.mlist { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; align-items: start; }
+.m { background: var(--paper); border: 3px solid var(--brown); border-radius: 18px; overflow: hidden; display: grid; box-shadow: 4px 4px 0 var(--k, var(--orange)); }
+.m .mh { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 12px 14px 0; }
+.m .kind { font-size: 12px; font-weight: 800; padding: 2px 10px; border-radius: 99px; background: var(--k); color: #fff; }
+.m .when { margin-left: auto; font: 700 12px var(--f-mono); color: var(--muted); }
+.m .mb { padding: 8px 14px 12px; white-space: pre-wrap; overflow-wrap: anywhere; }
+.m img { width: 100%; max-height: 340px; object-fit: cover; display: block; border-top: 3px solid var(--brown); border-bottom: 3px solid var(--brown); }
+.m .mf { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 14px 12px; }
+.m .mf button { all: unset; cursor: pointer; font-weight: 800; font-size: 13px; padding: 4px 12px; border-radius: 99px; border: 2px solid var(--brown); }
+.m .mf button.del { border-color: transparent; color: var(--muted); padding: 4px 6px; }
+.m.done { opacity: .62; } .m.done .mb { text-decoration: line-through; text-decoration-color: rgba(59,35,20,.4); }
+.m.done .mf button.tick { background: var(--olive); border-color: var(--olive); color: #fff; }
+.msgcount { font-weight: 800; color: var(--rust); }
 @media (prefers-reduced-motion: no-preference) { .chip, .pin circle, nav.tabs a { transition: background .15s, border-color .15s, stroke .15s; } }
 </style>
 
@@ -240,7 +279,7 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; color: va
         <div id="todecide"></div>
       </div>
     </div>
-    <a class="card msgcta" href="#messages"><span><b>Something to add or change?</b> Write it in Messages. It turns into a to-do or a journal entry.</span><span class="btn">Write a message</span></a>
+    <a class="card msgcta" href="#messages"><span><b>Something to add or change?</b> Write it in Messages, with a photo if you like. <span class="msgcount" id="msg-open-count"></span></span><span class="btn">Write a message</span></a>
     <div class="ch"><h2>Journal</h2><a href="#journal">Whole journal →</a></div>
     <div class="entries" id="latest"></div>
   </section>
@@ -383,20 +422,32 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; color: va
 
   <!-- ================= MESSAGES ================= -->
   <section class="view" id="v-messages" hidden>
-    <div class="cols">
-      <section class="card">
-        <div class="ch"><h2>Messages</h2><span class="sub">To-dos, ideas, things to change</span></div>
-        <div id="giscus-box"><p class="sub" id="giscus-note">Loading messages…</p></div>
+    <div class="msgs">
+      <section class="card composer" id="composer">
+        <div class="ch"><h2>Write a message</h2><span class="sub">To-dos, ideas, things to change</span></div>
+        <form id="msg-lock" class="lock" hidden>
+          <p>Type the van code once on this phone or laptop. Reading works without it.</p>
+          <div class="lockrow"><input id="msg-code" type="password" autocomplete="off" placeholder="Van code" aria-label="Van code"><button class="btn" type="submit">Unlock</button></div>
+          <p class="err" id="msg-lock-err" hidden>That's not the van code.</p>
+        </form>
+        <form id="msg-form" hidden>
+          <div class="fl"><span class="lab">Who's writing</span><div class="seg" id="msg-who"></div></div>
+          <div class="fl"><span class="lab">What is it</span><div class="seg" id="msg-kind"></div></div>
+          <div class="fl"><span class="lab">Where in the van</span><div class="seg" id="msg-area"></div></div>
+          <textarea id="msg-body" rows="4" maxlength="4000" placeholder="e.g. We measured the rear gap: 655 mm" aria-label="Message"></textarea>
+          <div class="photo-row">
+            <label class="photo-btn" for="msg-photo"><span aria-hidden="true">📷</span> Add a photo</label>
+            <input id="msg-photo" type="file" accept="image/*" hidden>
+            <div class="thumb" id="msg-thumb" hidden><img id="msg-thumb-img" alt="Photo to send"><button type="button" id="msg-thumb-x" aria-label="Remove photo">×</button></div>
+            <button class="btn post" id="msg-send" type="submit">Post it</button>
+          </div>
+          <p class="status" id="msg-status" role="status"></p>
+        </form>
+        <p class="sub" id="msg-offline" hidden></p>
       </section>
-      <section class="card">
-        <h2>How it works</h2>
-        <ul class="tight">
-          <li>Sign in with your GitHub account once, then write in the box.</li>
-          <li>One message per thing: “Add a fridge to the shopping list”, “Window: we measured 655 mm”.</li>
-          <li>Reply to a message to discuss it, react with 👍 when you agree.</li>
-          <li>Dani asks Claude to go through the new messages: each one becomes a to-do, a decision or a journal entry on this page.</li>
-        </ul>
-        <p class="note">Messages are stored as GitHub Discussions in Exif88/van-plan and are public, like this page.</p>
+      <section class="feed">
+        <div class="ch"><h2>Messages</h2><div class="seg small" id="msg-filter"></div></div>
+        <div id="msg-list" class="mlist"><p class="sub">Loading messages…</p></div>
       </section>
     </div>
   </section>
@@ -481,6 +532,7 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; color: va
     ["unknown", "Shore power, fuses, cables", "Photos needed", "?"],
   ];
   const JOURNAL = [ // newest first; img = file in img/
+    { date: "2026-11-29", title: "Messages are live", text: "The Messages tab now writes to our own little database: who's writing, to-do / idea / change / note, where in the van, and a photo. No account needed, just the van code." },
     { date: "2026-11-29", title: "The page gets its look: retro 70s", text: "Start page with the mission board, the van map, next up and this journal. Picked from ten styles." },
     { date: "2026-11-29", a: "power", title: "Charging while driving: yes", text: "A DC-DC charger (~30 A) feeds the house battery from the engine. The starter battery stays as it is." },
     { date: "2026-11-29", a: "window", title: "Window hole: exactly 700 × 500", text: "The MPK VisionStar L Pro goes in with 500 mm along the van, 80 mm to each cross member. No extra room for mounting.", img: "window" },
@@ -729,32 +781,128 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; color: va
   })();
 
   /* ---------- tabs via #hash ---------- */
-  /* ---------- messages (giscus, GitHub Discussions in Exif88/van-plan) ---------- */
-  let giscusLoaded = false;
-  function loadGiscus() {
-    if (giscusLoaded) return; giscusLoaded = true;
-    if (!/github\.io$/.test(location.hostname)) {
-      $("giscus-note").innerHTML = 'Messages work on the GitHub page: <a href="https://exif88.github.io/van-plan/#messages">exif88.github.io/van-plan</a>.';
-      return;
+  /* ---------- messages (Supabase: public read, posting needs the van code) ---------- */
+  const DB = { url: "https://gzceowpzuduhvcgzhqlg.supabase.co", key: "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imd6Y2Vvd3B6dWR1aHZjZ3pocWxnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NTQ0NzUsImV4cCI6MjExMTUzMDQ3NX0.0dCRH_NRqTqhcT-j54X_zv6VNsSgQdqgOIM9or8inO4" };   // Supabase project van-plan (dani-private, Zurich); the anon key is public by design
+  const KINDS = { todo: ["To-do", "#c4452a"], idea: ["Idea", "#e8892b"], change: ["Change", "#4f9bb8"], note: ["Note", "#6f8f3a"] };
+  const Msg = (function () {
+    const store = { get(k) { try { return localStorage.getItem("van." + k); } catch (e) { return null; } },
+                    set(k, v) { try { localStorage.setItem("van." + k, v); } catch (e) {} } };
+    let msgs = [], filter = "open", started = false, photo = null;
+    const sel = { who: store.get("who") || "d", kind: "todo", area: "" };
+    const online = () => DB.url && DB.key && /^https?:/.test(location.protocol) && !/claude/.test(location.hostname);
+    const headers = (extra) => Object.assign({ apikey: DB.key }, /^eyJ/.test(DB.key) ? { Authorization: "Bearer " + DB.key } : {}, extra || {});
+    const rpc = (fn, body) => fetch(`${DB.url}/rest/v1/rpc/${fn}`, { method: "POST", headers: headers({ "Content-Type": "application/json" }), body: JSON.stringify(body) })
+      .then(async r => { const j = await r.json().catch(() => null); if (!r.ok) throw new Error((j && j.message) || r.statusText); return j; });
+    const ago = d => { const m = Math.round((Date.now() - new Date(d)) / 6e4);
+      return m < 1 ? "just now" : m < 60 ? m + " min ago" : m < 1440 ? Math.round(m / 60) + " h ago" : fmtDate(d.slice(0, 10)); };
+    function segs() {
+      const b = (k, label, on, c) => `<button type="button" data-v="${k}" class="${on ? "on" : ""}"${c ? ` style="--c:${c}"` : ""}>${c ? "<i></i>" : ""}${label}</button>`;
+      $("msg-who").innerHTML = Object.entries(PEOPLE).filter(([k]) => k !== "b").map(([k, n]) => b(k, n, sel.who === k)).join("");
+      $("msg-kind").innerHTML = Object.entries(KINDS).map(([k, [n, c]]) => b(k, n, sel.kind === k, c)).join("");
+      $("msg-area").innerHTML = b("", "General", sel.area === "") + Object.entries(AREAS).map(([k, a]) => b(k, a.label, sel.area === k, a.c)).join("");
+      $("msg-filter").innerHTML = [["open", "Open"], ["done", "Done"], ["all", "All"]].map(([k, n]) => b(k, n, filter === k)).join("");
     }
-    $("giscus-note").remove();
-    const sc = document.createElement("script");
-    Object.entries({ src: "https://giscus.app/client.js", "data-repo": "Exif88/van-plan", "data-repo-id": "R_kgDOWAX3BA",
-      "data-category": "General", "data-category-id": "DIC_kwDOWAX3BM4DMP6G", "data-mapping": "specific", "data-term": "Messages",
-      "data-strict": "0", "data-reactions-enabled": "1", "data-emit-metadata": "0", "data-input-position": "top",
-      "data-theme": "light", "data-lang": "en", crossorigin: "anonymous" }).forEach(([k, v]) => sc.setAttribute(k, v));
-    sc.async = true;
-    $("giscus-box").appendChild(sc);
-  }
+    function render() {
+      const list = msgs.filter(m => filter === "all" || (filter === "done" ? m.done : !m.done));
+      const unlocked = !!store.get("code");
+      $("msg-list").innerHTML = list.length ? list.map(m => {
+        const [kn, kc] = KINDS[m.kind] || ["Note", "#6f8f3a"], a = AREAS[m.area];
+        return `<article class="m${m.done ? " done" : ""}" style="--k:${kc}"><div class="mh"><span class="kind">${kn}</span><span class="who">${esc(m.author)}</span>` +
+          (a ? `<span class="areatag" style="--c:${a.c}"><i></i>${a.label}</span>` : "") + `<span class="when">${ago(m.created_at)}</span></div>` +
+          `<p class="mb">${esc(m.body)}</p>` + (m.photo_url ? `<a href="${esc(m.photo_url)}" target="_blank" rel="noopener"><img src="${esc(m.photo_url)}" alt="Photo with the message" loading="lazy"></a>` : "") +
+          (unlocked ? `<div class="mf"><button type="button" class="tick" data-done="${m.id}">${m.done ? "Done ✓" : "Mark done"}</button><button type="button" class="del" data-del="${m.id}">Delete</button></div>` : "") + `</article>`;
+      }).join("") : `<p class="sub">${filter === "done" ? "Nothing ticked off yet." : "No open messages. Write the first one!"}</p>`;
+      const open = msgs.filter(m => !m.done).length;
+      const c = document.getElementById("msg-open-count"); if (c) c.textContent = open ? `${open} open` : "";
+    }
+    async function load() {
+      if (!online()) return;
+      try {
+        const r = await fetch(`${DB.url}/rest/v1/messages?select=*&order=created_at.desc&limit=300`, { headers: headers() });
+        if (!r.ok) throw new Error(r.statusText);
+        msgs = await r.json(); render();
+      } catch (e) { $("msg-list").innerHTML = `<p class="sub">Messages could not be loaded (${esc(e.message)}). If nobody opened the page for a week, the free database sleeps: Dani wakes it in Supabase.</p>`; }
+    }
+    function gate() {
+      const ok = !!store.get("code");
+      $("msg-lock").hidden = ok; $("msg-form").hidden = !ok;
+    }
+    function shrink(file) { // max 1600 px, JPEG ~0.82
+      return new Promise((res, rej) => { const img = new Image(); img.onload = () => {
+        const s = Math.min(1, 1600 / Math.max(img.width, img.height)), cv = document.createElement("canvas");
+        cv.width = Math.round(img.width * s); cv.height = Math.round(img.height * s);
+        cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height); URL.revokeObjectURL(img.src);
+        cv.toBlob(b => b ? res(b) : rej(new Error("photo could not be read")), "image/jpeg", 0.82); };
+        img.onerror = () => rej(new Error("photo could not be read")); img.src = URL.createObjectURL(file); });
+    }
+    async function upload(blob) {
+      const path = `${new Date().toISOString().slice(0, 10)}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
+      const r = await fetch(`${DB.url}/storage/v1/object/photos/${path}`, { method: "POST", headers: headers({ "Content-Type": "image/jpeg" }), body: blob });
+      if (!r.ok) throw new Error("photo upload failed");
+      return `${DB.url}/storage/v1/object/public/photos/${path}`;
+    }
+    function wire() {
+      document.addEventListener("click", async e => {
+        const sb = e.target.closest("#v-messages .seg button");
+        if (sb) { const g = sb.parentElement.id, v = sb.dataset.v;
+          if (g === "msg-who") { sel.who = v; store.set("who", v); } else if (g === "msg-kind") sel.kind = v; else if (g === "msg-area") sel.area = v; else if (g === "msg-filter") { filter = v; render(); }
+          segs(); return; }
+        const t = e.target.closest("[data-done]"), d = e.target.closest("[data-del]");
+        if (t || d) {
+          const id = (t || d).dataset.done || (t || d).dataset.del, m = msgs.find(x => x.id === id);
+          try {
+            if (t) { const r = await rpc("set_message_done", { p_code: store.get("code"), p_id: id, p_done: !m.done }); Object.assign(m, r); }
+            else if (d.dataset.armed) { await rpc("delete_message", { p_code: store.get("code"), p_id: id }); msgs = msgs.filter(x => x.id !== id); }
+            else { d.dataset.armed = "1"; d.textContent = "Really delete?"; return; }
+            render();
+          } catch (err) { $("msg-status").textContent = "That didn't work: " + err.message; }
+        }
+      });
+      $("msg-lock").addEventListener("submit", async e => {
+        e.preventDefault(); const code = $("msg-code").value.trim(); if (!code) return;
+        try { const ok = await rpc("check_code", { p_code: code }); $("msg-lock-err").hidden = !!ok;
+          if (ok) { store.set("code", code); gate(); render(); } } catch (err) { $("msg-lock-err").hidden = false; $("msg-lock-err").textContent = err.message; }
+      });
+      $("msg-photo").addEventListener("change", e => {
+        const f = e.target.files[0]; if (!f) return; photo = f;
+        $("msg-thumb-img").src = URL.createObjectURL(f); $("msg-thumb").hidden = false;
+      });
+      $("msg-thumb-x").addEventListener("click", () => { photo = null; $("msg-photo").value = ""; $("msg-thumb").hidden = true; });
+      $("msg-form").addEventListener("submit", async e => {
+        e.preventDefault(); const body = $("msg-body").value.trim();
+        if (!body) { $("msg-status").textContent = "Write something first."; return; }
+        $("msg-send").disabled = true; $("msg-status").textContent = photo ? "Shrinking and uploading the photo…" : "Posting…";
+        try {
+          const url = photo ? await upload(await shrink(photo)) : null;
+          const r = await rpc("post_message", { p_code: store.get("code"), p_author: PEOPLE[sel.who], p_kind: sel.kind, p_area: sel.area, p_body: body, p_photo: url });
+          msgs.unshift(r); filter = filter === "done" ? "open" : filter; $("msg-body").value = ""; $("msg-thumb-x").click();
+          $("msg-status").textContent = "Posted."; segs(); render();
+        } catch (err) { $("msg-status").textContent = "That didn't work: " + err.message + ". Your text is still here."; }
+        $("msg-send").disabled = false;
+      });
+    }
+    return {
+      open() {
+        if (!started) { started = true; segs(); wire(); setInterval(load, 60000); }
+        if (!online()) {
+          $("msg-lock").hidden = true; $("msg-form").hidden = true; $("msg-offline").hidden = false;
+          $("msg-offline").innerHTML = DB.url ? 'Messages work on the GitHub page: <a href="https://exif88.github.io/van-plan/#messages">exif88.github.io/van-plan</a>.' : "The message board is being set up.";
+          $("msg-list").innerHTML = ""; return;
+        }
+        gate(); load();
+      },
+      count() { if (online()) { started || (segs(), wire(), started = true); load(); } }
+    };
+  })();
 
   const VIEWS = ["start", "journal", "todo", "roof", "window", "electrics", "shopping", "old-van", "messages"];
   function show() {
     const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : "start";
     VIEWS.forEach(n => { $("v-" + n).hidden = n !== v; });
     document.querySelectorAll("nav.tabs a").forEach(a => { if (a.dataset.view === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
-    if (v === "messages") loadGiscus();
+    if (v === "messages") Msg.open();
   }
-  window.addEventListener("hashchange", () => { show(); window.scrollTo(0, 0); }); show();
+  window.addEventListener("hashchange", () => { show(); window.scrollTo(0, 0); }); show(); Msg.count();
 })();
 </script>
 
