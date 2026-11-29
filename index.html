@@ -179,6 +179,8 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; color: va
 .step b { display: block; }
 .opt { display: grid; gap: 6px; padding: 14px; border: 2px solid var(--line2); border-radius: 16px; align-content: start; }
 .opt.rec { border-color: var(--olive); } .opt .pill { justify-self: start; }
+.msgcta { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px; text-decoration: none; color: inherit; background: #fff2d8; border-style: dashed; border-color: var(--orange); }
+#giscus-box { min-height: 200px; }
 @media (prefers-reduced-motion: no-preference) { .chip, .pin circle, nav.tabs a { transition: background .15s, border-color .15s, stroke .15s; } }
 </style>
 
@@ -197,6 +199,7 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; color: va
       <a href="#electrics" data-view="electrics">Battery &amp; electrics</a>
       <a href="#shopping" data-view="shopping">Shopping</a>
       <a href="#old-van" data-view="old-van">Old van</a>
+      <a href="#messages" data-view="messages">Messages</a>
     </nav>
   </div>
   <div class="stripes"></div>
@@ -237,6 +240,7 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; color: va
         <div id="todecide"></div>
       </div>
     </div>
+    <a class="card msgcta" href="#messages"><span><b>Something to add or change?</b> Write it in Messages. It turns into a to-do or a journal entry.</span><span class="btn">Write a message</span></a>
     <div class="ch"><h2>Journal</h2><a href="#journal">Whole journal →</a></div>
     <div class="entries" id="latest"></div>
   </section>
@@ -375,6 +379,26 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; color: va
       <div class="rows shop" id="shop"></div>
       <p class="note">“have” = from the old van. Prices from autosolar.ch where known. “?” = still to look up.</p>
     </section>
+  </section>
+
+  <!-- ================= MESSAGES ================= -->
+  <section class="view" id="v-messages" hidden>
+    <div class="cols">
+      <section class="card">
+        <div class="ch"><h2>Messages</h2><span class="sub">To-dos, ideas, things to change</span></div>
+        <div id="giscus-box"><p class="sub" id="giscus-note">Loading messages…</p></div>
+      </section>
+      <section class="card">
+        <h2>How it works</h2>
+        <ul class="tight">
+          <li>Sign in with your GitHub account once, then write in the box.</li>
+          <li>One message per thing: “Add a fridge to the shopping list”, “Window: we measured 655 mm”.</li>
+          <li>Reply to a message to discuss it, react with 👍 when you agree.</li>
+          <li>Dani asks Claude to go through the new messages: each one becomes a to-do, a decision or a journal entry on this page.</li>
+        </ul>
+        <p class="note">Messages are stored as GitHub Discussions in Exif88/van-plan and are public, like this page.</p>
+      </section>
+    </div>
   </section>
 
   <!-- ================= OLD VAN ================= -->
@@ -705,11 +729,30 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; color: va
   })();
 
   /* ---------- tabs via #hash ---------- */
-  const VIEWS = ["start", "journal", "todo", "roof", "window", "electrics", "shopping", "old-van"];
+  /* ---------- messages (giscus, GitHub Discussions in Exif88/van-plan) ---------- */
+  let giscusLoaded = false;
+  function loadGiscus() {
+    if (giscusLoaded) return; giscusLoaded = true;
+    if (!/github\.io$/.test(location.hostname)) {
+      $("giscus-note").innerHTML = 'Messages work on the GitHub page: <a href="https://exif88.github.io/van-plan/#messages">exif88.github.io/van-plan</a>.';
+      return;
+    }
+    $("giscus-note").remove();
+    const sc = document.createElement("script");
+    Object.entries({ src: "https://giscus.app/client.js", "data-repo": "Exif88/van-plan", "data-repo-id": "R_kgDOWAX3BA",
+      "data-category": "General", "data-category-id": "DIC_kwDOWAX3BM4DMP6G", "data-mapping": "specific", "data-term": "Messages",
+      "data-strict": "0", "data-reactions-enabled": "1", "data-emit-metadata": "0", "data-input-position": "top",
+      "data-theme": "light", "data-lang": "en", crossorigin: "anonymous" }).forEach(([k, v]) => sc.setAttribute(k, v));
+    sc.async = true;
+    $("giscus-box").appendChild(sc);
+  }
+
+  const VIEWS = ["start", "journal", "todo", "roof", "window", "electrics", "shopping", "old-van", "messages"];
   function show() {
     const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : "start";
     VIEWS.forEach(n => { $("v-" + n).hidden = n !== v; });
     document.querySelectorAll("nav.tabs a").forEach(a => { if (a.dataset.view === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    if (v === "messages") loadGiscus();
   }
   window.addEventListener("hashchange", () => { show(); window.scrollTo(0, 0); }); show();
 })();
