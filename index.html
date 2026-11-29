@@ -221,6 +221,82 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
 .m.done .mf button.tick { background: var(--olive); border-color: var(--olive); color: #fff; }
 .msgcount { font-weight: 800; color: var(--rust); }
 @media (prefers-reduced-motion: no-preference) { .chip, .pin circle, nav.tabs a { transition: background .15s, border-color .15s, stroke .15s; } }
+.card > *, .draw, .feed, .mlist > * { min-width: 0; }
+.chip em { font: 800 11px var(--f-body); font-style: normal; width: 18px; height: 18px; border-radius: 50%; display: inline-grid; place-items: center; background: var(--c); color: #fff; flex: none; }
+.swipe { display: none; font-size: 12px; color: var(--muted); font-weight: 700; }
+.bottombar, .fab, .sheet-x, .backdrop, .more-sheet { display: none; }
+.composer-head { display: contents; }
+
+/* ---------- phone ---------- */
+@media (max-width: 700px) {
+  body { font-size: 15px; }
+  .top .wrap { padding-block: 10px 8px; }
+  .brand svg { width: 44px; height: 25px; } .brand b { font-size: 19px; }
+  nav.tabs { display: none; }
+  .stripes { height: 10px; }
+  main.wrap { padding-block: 16px calc(96px + env(safe-area-inset-bottom, 0px)); gap: 16px; }
+  .view, .cols, .hero { gap: 16px; }
+  .card { padding: 16px; border-radius: 18px; border-width: 2.5px; }
+  .ch h2 { font-size: 1.35rem; }
+  .mission h1 { font-size: 1.9rem; }
+  .road { margin-top: 6px; }
+  .stop b { font-size: 11px; line-height: 1.2; } .stop i { width: 18px; height: 18px; border-width: 3px; }
+  .road::before, .road .fill { top: 6px; height: 6px; }
+  .trip .big { font-size: 1.6rem; }
+  .pin { transform-box: fill-box; transform-origin: center; transform: scale(1.9); }
+  .plbl { display: none; }
+  .vanwrap svg { min-width: 0; }
+  .chips { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .chip { padding: 9px 10px; }
+  .t { font-size: 14px; }
+  .entries { grid-template-columns: 1fr; gap: 12px; }
+  .e { grid-template-columns: 92px minmax(0, 1fr); padding: 10px; border-width: 2.5px; }
+  .e .ph { height: 72px; }
+  .timeline { padding-left: 34px; } .entry::before { left: -30px; } .timeline::before { left: 10px; }
+  .entry h2 { font-size: 1.3rem; }
+  .swipe { display: block; }
+  .filters { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; margin-inline: -16px; padding-inline: 16px; scrollbar-width: none; }
+  .f { flex: none; }
+  .board { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin-inline: -16px; padding: 0 16px 8px; scroll-padding-inline: 16px; }
+  .col { flex: 0 0 84%; scroll-snap-align: start; }
+  /* bottom tab bar */
+  .bottombar { display: grid; grid-template-columns: repeat(5, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    background: var(--brown); padding: 6px max(6px, env(safe-area-inset-left, 0px)) calc(6px + env(safe-area-inset-bottom, 0px)) max(6px, env(safe-area-inset-right, 0px));
+    box-shadow: 0 -6px 0 var(--orange), 0 -9px 0 var(--mustard); }
+  .bottombar a, .bottombar button { all: unset; cursor: pointer; display: grid; justify-items: center; gap: 2px; padding: 6px 0 4px; border-radius: 14px; color: var(--line); font-size: 11px; font-weight: 800; position: relative; -webkit-tap-highlight-color: transparent; }
+  .bottombar svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  .bottombar [aria-current="page"] { color: var(--brown); background: var(--mustard); }
+  .bottombar .badge { position: absolute; top: 1px; left: calc(50% + 6px); min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 99px; background: var(--rust); color: #fff; font-size: 11px; line-height: 18px; text-align: center; }
+  .bottombar .badge:empty { display: none; }
+  .backdrop { position: fixed; inset: 0; z-index: 25; background: rgba(59,35,20,.45); }
+  .backdrop.open { display: block; }
+  .more-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 30; background: var(--paper); border-top: 3px solid var(--brown); border-radius: 22px 22px 0 0;
+    padding: 18px max(16px, env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); gap: 8px; }
+  .more-sheet.open { display: grid; }
+  .more-sheet a { display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; border: 2px solid var(--line2); border-radius: 14px; text-decoration: none; color: var(--brown); font-weight: 800; }
+  .more-sheet a[aria-current="page"] { border-color: var(--brown); background: #fff2d8; }
+  .more-sheet h2 { font-size: 1.3rem; margin-bottom: 4px; }
+  /* messages: chat-like */
+  .msgs { grid-template-columns: 1fr; }
+  .mlist { grid-template-columns: 1fr; gap: 12px; }
+  .m { box-shadow: 3px 3px 0 var(--k, var(--orange)); border-width: 2.5px; }
+  .m img { max-height: 280px; }
+  .composer { position: fixed; left: 0; right: 0; bottom: 0; top: auto; z-index: 30; border-radius: 22px 22px 0 0; border-width: 3px 0 0; max-height: 88vh; overflow-y: auto;
+    padding: 18px max(16px, env(safe-area-inset-right, 0px)) calc(18px + env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+    transform: translateY(110%); visibility: hidden; transition: transform .25s ease, visibility 0s linear .25s; }
+  .composer.open { transform: none; visibility: visible; transition: transform .25s ease; }
+  .composer-head { display: flex; justify-content: space-between; align-items: center; }
+  .composer .ch .sub { display: none; }
+  .sheet-x { all: unset; display: block; cursor: pointer; width: 34px; height: 34px; border-radius: 50%; background: var(--line); text-align: center; font-size: 22px; font-weight: 800; line-height: 34px; }
+  .fab { all: unset; box-sizing: border-box; cursor: pointer; position: fixed; z-index: 21; display: none; align-items: center; gap: 8px;
+    right: max(16px, env(safe-area-inset-right, 0px)); bottom: calc(86px + env(safe-area-inset-bottom, 0px));
+    background: var(--orange); color: var(--brown); font-weight: 800; font-size: 15px; padding: 12px 20px; border-radius: 99px; border: 3px solid var(--brown); box-shadow: 3px 3px 0 var(--brown); }
+  body[data-view="messages"] .fab { display: flex; }
+  .msgcta { flex-direction: column; align-items: stretch; } .msgcta .btn { justify-self: stretch; text-align: center; }
+  .shop .row, .parts .row { font-size: 13px; }
+  textarea { font-size: 16px; } .lock input { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .composer, .composer.open { transition: none; } }
 </style>
 
 <header class="top">
@@ -293,6 +369,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
   <!-- ================= TO DO ================= -->
   <section class="view" id="v-todo" hidden>
     <div class="filters" id="filters"></div>
+    <span class="swipe">↔ Swipe for more columns</span>
     <div class="board" id="board"></div>
   </section>
 
@@ -301,6 +378,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     <div class="cols">
       <section class="card">
         <div class="ch"><h2>Roof from above, to scale (mm)</h2><span class="pill warn">panel and fan sizes assumed</span></div>
+        <span class="swipe">↔ Swipe the drawing</span>
         <div class="draw"><svg id="roofsvg" viewBox="-820 -330 3820 2560" style="min-width:620px" role="img" aria-label="To-scale top view of the roof"></svg></div>
         <div class="keys grid">
           <div class="key"><svg viewBox="0 0 54 22"><rect x="20" y="0" width="12" height="22" fill="#c4452a"/></svg><span><b>Cross member</b> under the roof skin. Never cut.</span></div>
@@ -334,6 +412,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     <div class="cols">
       <section class="card">
         <div class="ch"><h2>Rear bay from above</h2><span class="pill ok">hole 700 × 500</span></div>
+        <span class="swipe">↔ Swipe the drawing</span>
         <div class="draw"><svg id="bay" viewBox="-230 -200 1420 1340" style="min-width:520px" role="img" aria-label="Rear bay with hole, wooden frame, hood and inner frame"></svg></div>
       </section>
       <section class="card">
@@ -380,6 +459,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     <div class="cols">
       <section class="card">
         <h2>One house battery, three ways to charge it</h2>
+        <span class="swipe">↔ Swipe the drawing</span>
         <div class="draw"><svg id="elec" viewBox="0 0 900 400" style="min-width:640px" role="img" aria-label="Charging sources into the house battery and out to 12 V and 230 V"></svg></div>
         <p class="note">The house battery powers everything in the living area. The starter battery at the front only starts the engine and stays as it is. The DC-DC charger taps the van's wiring so the house battery charges while driving, and it never drains the starter battery.</p>
       </section>
@@ -424,7 +504,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
   <section class="view" id="v-messages" hidden>
     <div class="msgs">
       <section class="card composer" id="composer">
-        <div class="ch"><h2>Write a message</h2><span class="sub">To-dos, ideas, things to change</span></div>
+        <div class="ch"><h2>Write a message</h2><span class="sub">To-dos, ideas, things to change</span><button type="button" class="sheet-x" id="composer-x" aria-label="Close">×</button></div>
         <form id="msg-lock" class="lock" hidden>
           <p>Type the van code once on this phone or laptop. Reading works without it.</p>
           <div class="lockrow"><input id="msg-code" type="password" autocomplete="off" placeholder="Van code" aria-label="Van code"><button class="btn" type="submit">Unlock</button></div>
@@ -461,6 +541,24 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     </section>
   </section>
 </main>
+
+<button type="button" class="fab" id="fab">✏️ Write</button>
+<div class="backdrop" id="backdrop"></div>
+<nav class="more-sheet" id="more" aria-label="More sections">
+  <h2>The plans</h2>
+  <a href="#roof" data-view="roof">Roof &amp; solar <span>›</span></a>
+  <a href="#window" data-view="window">Window build <span>›</span></a>
+  <a href="#electrics" data-view="electrics">Battery &amp; electrics <span>›</span></a>
+  <a href="#shopping" data-view="shopping">Shopping <span>›</span></a>
+  <a href="#old-van" data-view="old-van">Old van <span>›</span></a>
+</nav>
+<nav class="bottombar" aria-label="Sections">
+  <a href="#start" data-view="start"><svg viewBox="0 0 24 24"><path d="M3 17V10q0-2 2-3l4-2h10q2 0 2 2v10z"/><circle cx="7.5" cy="17.5" r="2"/><circle cx="17" cy="17.5" r="2"/></svg>Start</a>
+  <a href="#todo" data-view="todo"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6l1 1 2-2M4 12l1 1 2-2M4 18l1 1 2-2"/></svg>To do</a>
+  <a href="#messages" data-view="messages"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></svg>Messages<span class="badge" id="bb-msg"></span></a>
+  <a href="#journal" data-view="journal"><svg viewBox="0 0 24 24"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg>Journal</a>
+  <button type="button" id="bb-more" data-more="1"><svg viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.5"/><circle cx="12" cy="12" r="1.5"/><circle cx="19" cy="12" r="1.5"/></svg>More</button>
+</nav>
 
 <script>
 (function () {
@@ -604,9 +702,9 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     el("text", { x: a.pin[0], y: a.pin[1] + 6 }, g, i + 1);
     el("text", { class: "plbl", x: a.lbl[0], y: a.lbl[1] }, van, a.label);
   });
-  $("chips").innerHTML = Object.entries(AREAS).map(([k, a]) => {
+  $("chips").innerHTML = Object.entries(AREAS).map(([k, a], i) => {
     const s = areaStats(k), p = s.total ? Math.round(100 * s.done / s.total) : 0;
-    return `<button class="chip" data-area="${k}" style="--c:${a.c}"><b><i></i>${a.label}</b><span class="mini"><i style="width:${p}%"></i></span><small>${s.total ? `${s.done} of ${s.total} done` : "not planned yet"}</small></button>`;
+    return `<button class="chip" data-area="${k}" style="--c:${a.c}"><b><em>${i + 1}</em>${a.label}</b><span class="mini"><i style="width:${p}%"></i></span><small>${s.total ? `${s.done} of ${s.total} done` : "not planned yet"}</small></button>`;
   }).join("");
   function showArea(k) {
     const a = AREAS[k], s = areaStats(k);
@@ -625,7 +723,8 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
       (a.tab ? `<a href="#${a.tab}">Open the ${a.label} tab →</a>` : "");
     document.querySelectorAll("#v-start [data-area]").forEach(n => n.classList.toggle("on", n.dataset.area === k));
   }
-  document.addEventListener("click", e => { const n = e.target.closest("#v-start [data-area]"); if (n) showArea(n.dataset.area); });
+  const phone = () => matchMedia("(max-width: 700px)").matches;
+  document.addEventListener("click", e => { const n = e.target.closest("#v-start [data-area]"); if (n) { showArea(n.dataset.area); if (phone()) $("area").scrollIntoView({ behavior: "smooth", block: "start" }); } });
   document.addEventListener("keydown", e => { const n = e.target.closest && e.target.closest(".pin"); if (n && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); showArea(n.dataset.area); } });
   showArea("roof");
 
@@ -814,6 +913,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
       }).join("") : `<p class="sub">${filter === "done" ? "Nothing ticked off yet." : "No open messages. Write the first one!"}</p>`;
       const open = msgs.filter(m => !m.done).length;
       const c = document.getElementById("msg-open-count"); if (c) c.textContent = open ? `${open} open` : "";
+      $("bb-msg").textContent = open || "";
     }
     async function load() {
       if (!online()) return;
@@ -876,7 +976,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
           const url = photo ? await upload(await shrink(photo)) : null;
           const r = await rpc("post_message", { p_code: store.get("code"), p_author: PEOPLE[sel.who], p_kind: sel.kind, p_area: sel.area, p_body: body, p_photo: url });
           msgs.unshift(r); filter = filter === "done" ? "open" : filter; $("msg-body").value = ""; $("msg-thumb-x").click();
-          $("msg-status").textContent = "Posted."; segs(); render();
+          $("msg-status").textContent = "Posted."; segs(); render(); sheet(null);
         } catch (err) { $("msg-status").textContent = "That didn't work: " + err.message + ". Your text is still here."; }
         $("msg-send").disabled = false;
       });
@@ -895,11 +995,27 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     };
   })();
 
+  /* ---------- phone sheets: More menu and the message composer ---------- */
+  function sheet(which) {
+    $("more").classList.toggle("open", which === "more");
+    $("composer").classList.toggle("open", which === "composer");
+    $("backdrop").classList.toggle("open", !!which);
+    if (which === "composer") setTimeout(() => { const t = $("msg-body"), c = $("msg-code"); (t && !$("msg-form").hidden ? t : c) && (t && !$("msg-form").hidden ? t : c).focus(); }, 260);
+  }
+  document.addEventListener("click", e => {
+    if (e.target.closest("#bb-more")) sheet($("more").classList.contains("open") ? null : "more");
+    else if (e.target.closest("#fab")) sheet("composer");
+    else if (e.target.closest("#backdrop, #composer-x")) sheet(null);
+  });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") sheet(null); });
+
   const VIEWS = ["start", "journal", "todo", "roof", "window", "electrics", "shopping", "old-van", "messages"];
   function show() {
     const h = location.hash.slice(1), v = VIEWS.includes(h) ? h : "start";
     VIEWS.forEach(n => { $("v-" + n).hidden = n !== v; });
-    document.querySelectorAll("nav.tabs a").forEach(a => { if (a.dataset.view === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    document.querySelectorAll("nav.tabs a, .bottombar a, .more-sheet a").forEach(a => { if (a.dataset.view === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    if (["roof", "window", "electrics", "shopping", "old-van"].includes(v)) $("bb-more").setAttribute("aria-current", "page"); else $("bb-more").removeAttribute("aria-current");
+    document.body.dataset.view = v; sheet(null);
     if (v === "messages") Msg.open();
   }
   window.addEventListener("hashchange", () => { show(); window.scrollTo(0, 0); }); show(); Msg.count();
