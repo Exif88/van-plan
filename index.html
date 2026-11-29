@@ -434,9 +434,8 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     </div>
     <div class="cols even">
       <section class="card">
-        <h2>Build steps (draft)</h2>
+        <h2>Build steps</h2>
         <div class="steps" id="steps"></div>
-        <p class="note">Draft from general practice. MPK's installation sheet wins where it says something else.</p>
       </section>
       <section class="card">
         <div class="ch"><h2>Swiss rules: cutting a member</h2><span class="pill bad">don't cut</span></div>
@@ -456,38 +455,34 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
 
   <!-- ================= ELECTRICS ================= -->
   <section class="view" id="v-electrics" hidden>
-    <div class="cols">
+    <div class="cols three">
       <section class="card">
-        <h2>One house battery, three ways to charge it</h2>
-        <span class="swipe">↔ Swipe the drawing</span>
-        <div class="draw"><svg id="elec" viewBox="0 0 900 400" style="min-width:640px" role="img" aria-label="Charging sources into the house battery and out to 12 V and 230 V"></svg></div>
-        <p class="note">The house battery powers everything in the living area. The starter battery at the front only starts the engine and stays as it is. The DC-DC charger taps the van's wiring so the house battery charges while driving, and it never drains the starter battery.</p>
+        <h2>Decided</h2>
+        <ul class="list">
+          <li><span class="ic done"></span><span>The house battery charges from the sun and also while driving.</span></li>
+          <li><span class="ic done"></span><span>The van's own starter battery at the front is not part of this. It stays as it is.</span></li>
+        </ul>
       </section>
       <section class="card">
-        <h2>Energy per day (estimate)</h2>
+        <h2>Open</h2>
+        <ul class="list">
+          <li><span class="ic open"></span><span>House battery: a new one and sell the Liontron (Alex), or keep the Liontron as a backup or alongside (Dani).</span></li>
+          <li><span class="ic open"></span><span>Water kettle on board? (Mentioned as a maybe.)</span></li>
+        </ul>
+      </section>
+      <section class="card">
+        <h2>In the old van today</h2>
         <dl class="kv">
-          <dt>Compressor fridge 40–50 L</dt><dd>300–450 Wh</dd>
-          <dt>Diesel heater (winter)</dt><dd>150–300 Wh</dd>
-          <dt>Two laptops, ~4 h</dt><dd>200–400 Wh</dd>
-          <dt>Roof fan (summer)</dt><dd>50–150 Wh</dd>
-          <dt>Lights, phones, water pump</dt><dd>80–130 Wh</dd>
-          <dt><strong>Use per day</strong></dt><dd>0.7–1.2 kWh</dd>
+          <dt>Battery</dt><dd>Liontron LiFePO4 12.8 V 100 Ah</dd>
+          <dt>Solar</dt><dd>2 × 160 W mono</dd>
+          <dt>Inverter</dt><dd>600 W, pure sine</dd>
+          <dt>Charger (“converter”)</dt><dd>model ?</dd>
         </dl>
-        <dl class="kv">
-          <dt>320 W solar, sunny summer day</dt><dd>0.9–1.3 kWh</dd>
-          <dt>320 W solar, December day</dt><dd>0.15–0.3 kWh</dd>
-          <dt>DC-DC 30 A, per hour of driving</dt><dd>~0.38 kWh</dd>
-        </dl>
-        <p class="note">Kettle: a 230 V kettle draws ~2000 W. It needs a 2000 W inverter and ≥ 200 Ah. Alternatives: a ~600 W travel kettle, or gas.</p>
       </section>
     </div>
     <section class="card">
-      <h2>House battery: the options</h2>
-      <div class="cols three">
-        <div class="opt rec"><span class="pill ok">good value</span><h3>Keep the Liontron + a second identical one</h3><p>200 Ah. The same model in parallel shares the load evenly. Charge both full before connecting.</p><p class="note">Cost: one Liontron 100 Ah (price to check).</p></div>
-        <div class="opt"><span class="pill info">simplest</span><h3>One big new battery, sell the Liontron</h3><p>150–314 Ah in one box. autosolar.ch: 150 Ah with heater CHF 579, 314 Ah CHF 999.</p><p class="note">A heater matters if you charge below 0 °C.</p></div>
-        <div class="opt"><span class="pill bad">not recommended</span><h3>Liontron + a different new battery</h3><p>Different BMS and internal resistance: one battery does most of the work. A spare in a drawer is ~11 kg sitting unused.</p></div>
-      </div>
+      <h2>The plan</h2>
+      <p class="sub">Being worked out with Dani. Every decision lands here and in the journal.</p>
     </section>
   </section>
 
@@ -496,7 +491,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     <section class="card">
       <div class="ch"><h2>Shopping list</h2><span class="sub" id="shop-sum"></span></div>
       <div class="rows shop" id="shop"></div>
-      <p class="note">“have” = from the old van. Prices from autosolar.ch where known. “?” = still to look up.</p>
+      <p class="note">“?” = price still to look up. Parts from the old van are in the Old van tab.</p>
     </section>
   </section>
 
@@ -537,7 +532,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     <section class="card">
       <h2>Parts from the old van</h2>
       <div class="rows parts" id="parts"></div>
-      <p class="note">Prices in brackets: what the old parts cost new (autosolar.ch order).</p>
+      <p class="note">CHF = what the part cost new (autosolar.ch order).</p>
     </section>
   </section>
 </main>
@@ -566,7 +561,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
      DATA: edit here. Every list, counter and the van map read from this.
      ===================================================================== */
   const FIRST_TRIP = null;            // e.g. "2027-05-01"
-  const PEOPLE = { d: "Dani", p: "Partner", b: "Both" };   // rename "Partner"
+  const PEOPLE = { d: "Dani", a: "Alex", b: "Both" };
   const AREAS = {
     roof:     { label: "Roof & solar",       c: "#e8892b", tab: "roof",      pin: [595, 16],  lbl: [620, 22] },
     window:   { label: "Window",             c: "#4f9bb8", tab: "window",    pin: [951, 16],  lbl: [858, 22] },
@@ -574,71 +569,43 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     interior: { label: "Interior",           c: "#8a6a4e", tab: null,        pin: [560, 230], lbl: [585, 236] },
     old:      { label: "From the old van",   c: "#c4452a", tab: "old-van",   pin: [300, 240], lbl: [325, 246] },
   };
+  // Only what Dani and Alex said, decided or assigned. Suggestions go to the chat or docs/, never here.
   // state: decide · check · build · done   (buying lives in SHOP)
   const TASKS = [
     { t: "Window: MPK VisionStar L Pro 70 × 50, hole exactly 700 × 500", a: "window", kind: "decision", s: "done", date: "2026-11-29" },
     { t: "Roof order: electric fan · 2 panels · window", a: "roof", kind: "decision", s: "done", date: "2026-11-29" },
-    { t: "No cross member is cut (Swiss rules checked)", a: "roof", kind: "decision", s: "done", date: "2026-11-29" },
-    { t: "The two 160 W panels and the 600 W inverter move over", a: "old", kind: "decision", s: "done", date: "2026-11-29" },
-    { t: "House battery also charges while driving (DC-DC)", a: "power", kind: "decision", s: "done", date: "2026-11-29" },
-    { t: "2 × Liontron 100 Ah, or one big battery", a: "power", kind: "decision", s: "decide", who: "b" },
-    { t: "Which electric roof fan (cutout ~40 × 40)", a: "roof", kind: "decision", s: "decide", who: "p" },
-    { t: "Winter trips? Gas or electric cooking? Kettle?", a: "power", kind: "decision", s: "decide", who: "b" },
-    { t: "Shore power: yes or no", a: "power", kind: "decision", s: "decide", who: "d" },
-    { t: "Measure the old 160 W panels", a: "roof", s: "check", who: "d" },
-    { t: "Clear gap at the rear members (needs ≥ 610 mm)", a: "window", s: "check", who: "p" },
-    { t: "Photograph the charge controller label", a: "old", s: "check", who: "d" },
-    { t: "Roof load in the Ducato's papers", a: "roof", s: "check", who: "b" },
-    { t: "Flat roof width outside", a: "roof", s: "check", who: "p" },
-    { t: "Photograph what connects the engine to the Liontron", a: "old", s: "check", who: "d" },
-    { t: "Liontron label: model, heater?", a: "power", s: "check", who: "d" },
+    { t: "No cross member is cut", a: "roof", kind: "decision", s: "done", date: "2026-11-29" },
+    { t: "House battery also charges while driving", a: "power", kind: "decision", s: "done", date: "2026-11-29" },
+    { t: "House battery: a new one and sell the Liontron (Alex), or keep the Liontron as a backup or alongside (Dani)", a: "power", kind: "decision", s: "decide", who: "b" },
+    { t: "Which electric roof fan with ventilator", a: "roof", kind: "decision", s: "decide" },
+    { t: "Water kettle on board?", a: "power", kind: "decision", s: "decide" },
+    { t: "Old van: what moves over, what we sell, what we scrap", a: "old", kind: "decision", s: "decide", who: "b" },
   ];
-  const WINDOW_STEPS = [ // build steps; set done: true when finished
-    { t: "Measure", d: "Clear gap between the members at the height where the inner frame sits (needs ≥ 610 mm), and the roof skin thickness." },
-    { t: "Mark from inside", d: "700 × 500 centred in the rear bay, 80 mm to each member. Check outside that the hood (815 × 583) lands on a flat enough area." },
-    { t: "Drill the corners, cut", d: "Jigsaw with a metal blade or a nibbler. Tape around the cut line to protect the paint." },
-    { t: "Deburr and protect the edge", d: "File, then rust primer on the bare metal edge." },
-    { t: "Glue the wooden frame", d: "Under the roof around the hole, in the 80 mm. Thickness so skin + wood is 25–60 mm. Fill the roof's grooves (Sicken) so the frame sits flat." },
-    { t: "Set the hood", d: "Sealant on a clean, degreased roof, per MPK's instructions." },
-    { t: "Fit the inner frame", d: "From inside, screw it to the hood. Then the trim and blinds." },
-  ];
-  const SHOP = [ // status (have · buy · bought · decide), item, area, source, qty, unit price CHF (null = unknown)
-    ["have", "Solar panel 160 W mono", "roof", "old van", 2, null],
-    ["have", "Inverter 600 W pure sine", "power", "old van", 1, null],
-    ["have", "MC4 Y-cable set", "roof", "old van", 1, null],
+  const WINDOW_STEPS = []; // build steps, once agreed: { t, d, done }
+  const SHOP = [ // status (buy · bought · decide), item, area, source, qty, unit price CHF (null = unknown)
     ["buy", "MPK VisionStar L Pro 70 × 50", "window", "?", 1, null],
-    ["buy", "Wood, sealant, rust primer", "window", "?", 1, null],
-    ["buy", "Electric roof fan ~40 × 40", "roof", "?", 1, null],
-    ["buy", "Solar spoiler mounts, white", "roof", "autosolar.ch", 2, 76.5],
-    ["buy", "Roof cable gland", "roof", "?", 1, null],
-    ["buy", "DC-DC charger 30 A", "power", "autosolar.ch", 1, 189],
-    ["buy", "Battery monitor with shunt", "power", "?", 1, null],
-    ["buy", "Main fuse, battery switch, busbars", "power", "?", 1, null],
-    ["buy", "12 V fuse box and cables", "power", "?", 1, null],
-    ["decide", "House battery (see options)", "power", "autosolar.ch", 1, null],
-    ["decide", "MPPT controller (if old one too small)", "power", "autosolar.ch", 1, null],
-    ["decide", "Shore power: inlet, breaker, charger", "power", "?", 1, null],
+    ["buy", "Electric roof fan with ventilator", "roof", "?", 1, null],
+    ["decide", "New house battery", "power", "autosolar.ch", 1, null],
   ];
-  const PARTS = [ // status, part, note, price
-    ["move", "2 × solar panel 160 W mono", "Check glass, measure, test voltage", "(320)"],
-    ["move", "Inverter 600 W, pure sine", "Laptops, chargers. No kettle", "(270)"],
-    ["move", "MC4 Y-cable set", "Joins the two panels", "(32)"],
-    ["buy new", "Panel spoiler mounts", "Glued on, usually break when removed", "153"],
-    ["decide", "Liontron LiFePO4 100 Ah", "Pair with an identical one, or sell", "–"],
-    ["sell", "Roof window 50 × 50", "Replaced by an electric fan", "–"],
-    ["unknown", "Solar charge controller", "Photo of its label needed", "?"],
-    ["unknown", "Shore power, fuses, cables", "Photos needed", "?"],
+  const PARTS = [ // status, part, note, price paid
+    ["move", "2 × AutoSolar 160 W mono panel", "Back on the new roof, between fan and window", "320"],
+    ["decide", "Liontron LiFePO4 12.8 V 100 Ah", "Alex: sell it · Dani: keep as backup or alongside", "–"],
+    ["open", "Inverter 600 W, 12 V → 230 V pure sine", "", "270"],
+    ["open", "2 × solar spoiler mount, white", "", "153"],
+    ["open", "MC4 Y-cable set", "", "32"],
+    ["open", "Battery charger (the “converter”)", "Model not known yet", "?"],
+    ["not reused", "Roof window 50 × 50", "The new van gets the 70 × 50 and an electric fan", "–"],
   ];
   const JOURNAL = [ // newest first; img = file in img/
-    { date: "2026-11-29", title: "Messages are live", text: "The Messages tab now writes to our own little database: who's writing, to-do / idea / change / note, where in the van, and a photo. No account needed, just the van code." },
-    { date: "2026-11-29", title: "The page gets its look: retro 70s", text: "Start page with the mission board, the van map, next up and this journal. Picked from ten styles." },
-    { date: "2026-11-29", a: "power", title: "Charging while driving: yes", text: "A DC-DC charger (~30 A) feeds the house battery from the engine. The starter battery stays as it is." },
-    { date: "2026-11-29", a: "window", title: "Window hole: exactly 700 × 500", text: "The MPK VisionStar L Pro goes in with 500 mm along the van, 80 mm to each cross member. No extra room for mounting.", img: "window" },
-    { date: "2026-11-29", a: "roof", title: "Swiss rules checked: no cutting the cross members", text: "Changing the load-bearing structure needs Fiat's approval or an APS test before the MFK passes it. Our window sits between two members.", img: "cut", x: true },
-    { date: "2026-11-29", a: "roof", title: "Roof planned: fan, two panels, window", text: "Electric fan at the front, the two 160 W panels from the old van in the middle, the 70 × 50 window over the back.", img: "sketch" },
-    { date: "2026-11-29", a: "old", title: "Two vans, one plan", text: "The old Ducato L3H2 hands its solar, inverter and maybe its Liontron over to the new L2H2 (2021).", img: "interior" },
+    { date: "2026-11-29", title: "Messages are live", text: "The Messages tab writes to our own little database: who's writing, to-do / idea / change / note, where in the van, and a photo. No account needed, just the van code." },
+    { date: "2026-11-29", title: "The page gets its look: retro 70s", text: "Start page with the mission board, the van map and this journal. Picked from ten styles." },
+    { date: "2026-11-29", a: "power", title: "Charging while driving: yes", text: "The house battery also charges from the engine while we drive, not only from the sun." },
+    { date: "2026-11-29", a: "window", title: "Window hole: exactly 700 × 500", text: "The MPK VisionStar L Pro goes in with 500 mm along the van, 80 mm to each cross member.", img: "window" },
+    { date: "2026-11-29", a: "roof", title: "Checked: no cutting the cross members", text: "Changing the load-bearing structure needs Fiat's approval or an APS test before the MFK passes it. Our window sits between two members.", img: "cut", x: true },
+    { date: "2026-11-29", a: "roof", title: "Roof planned: fan, two panels, window", text: "Electric fan with ventilator at the front, the two 160 W panels from the old van in the middle, the 70 × 50 window over the back.", img: "sketch" },
+    { date: "2026-11-29", a: "old", title: "Two vans, one plan", text: "We go through the old Ducato L3H2: what moves into the new L2H2 (2021), what we sell, what we scrap.", img: "interior" },
   ];
-  const PILL = { have: "ok", move: "ok", bought: "ok", buy: "info", "buy new": "info", decide: "warn", sell: "mute", unknown: "mute" };
+  const PILL = { have: "ok", move: "ok", bought: "ok", buy: "info", "buy new": "info", decide: "warn", sell: "mute", unknown: "mute", open: "mute", "not reused": "mute" };
 
   /* ===================================================================== */
   const NS = "http://www.w3.org/2000/svg";
@@ -668,10 +635,10 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
   /* ---------- start: mission ---------- */
   $("leg").textContent = `Leg ${nowIdx + 1} of 6 · ${PHASES[nowIdx].n === "Plan" ? "Planning" : PHASES[nowIdx].n}`;
   $("headline").textContent = `${made} of ${decisions.length} decisions made`;
-  $("headsub").textContent = made < decisions.length ? `${decisions.length - made} more, then we start buying.` : "Everything decided. Time to buy.";
+  $("headsub").textContent = made < decisions.length ? `${decisions.length - made} still open.` : "Everything decided. Time to buy.";
   const pct = (nowIdx + (PHASES[nowIdx].of ? PHASES[nowIdx].v / PHASES[nowIdx].of : 0)) / 5;
   $("road").innerHTML = `<span class="fill" style="width:calc((100% - 20px) * ${Math.min(1, pct).toFixed(3)})"></span>` +
-    PHASES.map((p, i) => `<div class="stop ${i < nowIdx ? "done" : i === nowIdx ? "now" : ""}"><i></i><b>${p.n}</b><small class="num">${p.txt || `${p.v} / ${p.of}`}</small></div>`).join("");
+    PHASES.map((p, i) => `<div class="stop ${i < nowIdx ? "done" : i === nowIdx ? "now" : ""}"><i></i><b>${p.n}</b><small class="num">${p.txt || (p.of ? `${p.v} / ${p.of}` : "–")}</small></div>`).join("");
   if (FIRST_TRIP) {
     const days = Math.ceil((new Date(FIRST_TRIP) - new Date()) / 864e5);
     $("trip-big").textContent = `${days} days`; $("trip-sub").textContent = `until ${fmtDate(FIRST_TRIP)}.`;
@@ -715,7 +682,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     const li = (c, t) => `<li><span class="ic ${c}"></span><span>${esc(t)}</span></li>`;
     const state = !s.total ? '<span class="pill mute">not planned yet</span>' : open.length ? '<span class="pill warn">decision open</span>' : '<span class="pill ok">on track</span>';
     $("area").innerHTML = `<div class="ch"><h2>${a.label}</h2>${state}</div>` +
-      `<div class="next"><b>Next step</b>${next ? esc(next.t) : "Nothing yet. Start with a sketch of the bed and kitchen."}</div>` +
+      `<div class="next"><b>Next step</b>${next ? esc(next.t) : "Nothing planned yet."}</div>` +
       (done.length ? `<h3>Decided</h3><ul class="list">${done.map(t => li("done", t.t)).join("")}</ul>` : "") +
       (open.length ? `<h3>To decide</h3><ul class="list">${open.map(t => li("open", t.t)).join("")}</ul>` : "") +
       (todo.length + steps.length ? `<h3>To do</h3><ul class="list">${todo.map(t => li("todo", t.t)).concat(steps.slice(0, 4).map(t => li("todo", t.t))).join("")}</ul>` : "") +
@@ -730,7 +697,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
 
   /* ---------- start: next up, to decide, latest journal ---------- */
   const taskRow = t => `<div class="t"><span class="box"></span><span>${esc(t.t)}</span>${who(t.who)}</div>`;
-  $("nextup").innerHTML = TASKS.filter(t => t.s === "check").slice(0, 5).map(taskRow).join("");
+  $("nextup").innerHTML = TASKS.filter(t => t.s === "check" || t.s === "build").slice(0, 5).map(taskRow).join("") || '<p class="sub">Nothing assigned yet. Add to-dos in Messages.</p>';
   const openDec = decisions.filter(t => t.s === "decide");
   $("dec-count").textContent = `${openDec.length} open`;
   $("todecide").innerHTML = openDec.map(t => `<div class="t"><span class="q">?</span><span>${esc(t.t)}</span>${who(t.who)}</div>`).join("") || '<p class="sub">Nothing to decide right now.</p>';
@@ -765,7 +732,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
   drawBoard("all");
 
   /* ---------- window steps ---------- */
-  $("steps").innerHTML = WINDOW_STEPS.map(s => `<div class="step"><span><b>${esc(s.t)}${s.done ? " ✓" : ""}</b>${esc(s.d)}</span></div>`).join("");
+  $("steps").innerHTML = WINDOW_STEPS.map(s => `<div class="step"><span><b>${esc(s.t)}${s.done ? " ✓" : ""}</b>${esc(s.d)}</span></div>`).join("") || '<p class="sub">No build steps agreed yet.</p>';
 
   /* ---------- shopping + old van ---------- */
   let sum = 0, unknown = 0;
@@ -853,31 +820,6 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     lab(hy0 - 35, 260, "wooden frame", "glued inside", C.wood);
   })();
 
-  /* ---------- electrics ---------- */
-  (function drawElec() {
-    const ev = $("elec");
-    const box = (x, y, w, h, title, sub, fill, txt) => {
-      el("rect", { x, y, width: w, height: h, rx: 12, fill: fill || "#fff2d8", stroke: "#3b2314", "stroke-width": 2 }, ev);
-      el("text", { x: x + 12, y: y + 26, "font-size": 15, "font-weight": 700, fill: txt || "#3b2314" }, ev, title);
-      [].concat(sub || []).forEach((s, i) => el("text", { x: x + 12, y: y + 48 + i * 18, "font-size": 12, fill: txt || "#8a6a4e" }, ev, s));
-    };
-    const wire = d => el("path", { d, fill: "none", stroke: "#8a6a4e", "stroke-width": 3 }, ev);
-    wire("M200 60 H250"); wire("M200 180 H250"); wire("M200 330 H250");
-    wire("M420 60 C455 60 455 160 480 160"); wire("M420 180 H480"); wire("M420 330 C455 330 455 220 480 220");
-    wire("M640 190 C665 190 665 100 690 100"); wire("M640 210 C665 210 665 300 690 300");
-    box(20, 30, 180, 60, "Sun", "2 × 160 W panels");
-    box(20, 150, 180, 64, "Engine running", "alternator");
-    box(20, 300, 180, 60, "Shore power", "230 V plug (optional)");
-    box(250, 30, 170, 60, "MPPT controller", "from old van?");
-    box(250, 150, 170, 60, "DC-DC charger", "~30 A, new");
-    box(250, 300, 170, 60, "Mains charger", "if shore power");
-    box(480, 120, 160, 140, "House battery", ["LiFePO4 12.8 V", "100 Ah now", "200 Ah planned"], "#6f8f3a", "#fff7e6");
-    box(690, 55, 190, 100, "12 V fuse box", ["fridge · lights · fan", "USB · water pump", "heater fan"]);
-    box(690, 255, 190, 100, "Inverter 600 W", ["230 V: laptops,", "chargers", "no kettle (~2000 W)"]);
-    el("rect", { x: 20, y: 228, width: 180, height: 46, rx: 10, fill: "none", stroke: "#8a6a4e", "stroke-width": 1.5, "stroke-dasharray": "6 5" }, ev);
-    el("text", { x: 32, y: 248, "font-size": 12, fill: "#8a6a4e" }, ev, "starter battery (front)");
-    el("text", { x: 32, y: 265, "font-size": 12, fill: "#8a6a4e" }, ev, "engine only, unchanged");
-  })();
 
   /* ---------- tabs via #hash ---------- */
   /* ---------- messages (Supabase: public read, posting needs the van code) ---------- */
