@@ -183,6 +183,27 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; color: va
 .calls .cl { margin: 6px 0 2px; padding: 8px 12px; border-left: 4px solid var(--sky); background: #eaf4f7; border-radius: 0 10px 10px 0; font-size: 13.5px; line-height: 1.45; color: var(--navy); }
 .calls .cl .who { display: inline-block; margin-right: 8px; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #3f7f99; }
 .calls .cl a { color: #2f6f8a; }
+/* call sheet: German, 7 to ask + 6 to confirm, a box per answer (picked 29.11., call-sheet v2) */
+.call-prog { display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; color: var(--muted); }
+.call-prog .bar { flex: 1; height: 8px; border-radius: 8px; background: var(--line); overflow: hidden; }
+.call-prog .bar i { display: block; height: 100%; width: 0; background: var(--olive); transition: width .2s; }
+.call-sec { display: flex; align-items: baseline; gap: 10px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; padding: 4px 0 6px; border-bottom: 3px solid currentColor; margin-top: 4px; }
+.call-sec span { letter-spacing: 0; text-transform: none; font-weight: 700; color: var(--muted); font-size: 12.5px; }
+.call-sec.ask { color: var(--rust); } .call-sec.conf { color: var(--olive); }
+.call-list { margin: 0; padding: 0; list-style: none; display: grid; }
+.call-list li { display: grid; grid-template-columns: 24px minmax(0, 1.4fr) minmax(240px, 1fr); gap: 12px; align-items: start; padding: 10px 0; border-bottom: 2px dashed var(--line); }
+.call-list .n { font: 700 13px var(--f-mono); color: var(--muted); padding-top: 3px; }
+.call-list .de { font-weight: 800; font-size: 15.5px; line-height: 1.35; }
+.call-list .en { color: var(--muted); font-size: 12.5px; margin-top: 2px; }
+.call-list .think { display: inline-block; margin-top: 5px; font-size: 12px; font-weight: 800; color: var(--olive); border: 2px solid currentColor; border-radius: 99px; padding: 1px 9px; }
+.call-list .hint { display: inline-block; margin-top: 5px; font-size: 12px; font-weight: 800; color: var(--orange); }
+.call-list textarea { font: 600 14px var(--f-body); min-height: 54px; border: 2px dashed var(--line2); border-radius: 10px; padding: 7px 9px; }
+.call-list textarea:focus { outline: none; border-style: solid; border-color: var(--orange); }
+.call-list textarea::placeholder { color: #c9b08c; }
+.call-list textarea.filled { border-style: solid; border-color: var(--olive); background: #f4f7ea; }
+.call-det summary { cursor: pointer; font-weight: 800; font-size: 14px; color: var(--muted); padding: 6px 0; }
+.call-det[open] summary { margin-bottom: 8px; }
+@media (max-width: 700px) { .call-list li { grid-template-columns: 22px minmax(0, 1fr); } .call-list textarea { grid-column: 2; font-size: 16px; } }
 .parts .row { grid-template-columns: 96px minmax(0, 1fr) minmax(0, 1.3fr) 84px; }
 .shop .row { grid-template-columns: 92px minmax(0, 1fr) minmax(0, 1fr) 110px 48px 90px; }
 .shop .row.sum { font-weight: 800; border-top: 3px solid var(--brown); }
@@ -750,7 +771,14 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
       <p class="note">Sources: <a href="https://autosolar.ch/de/batterien/1118-batterie-12v-314ah-lifepo4-7640429998545.html">Unitura 314 Ah</a> (and its datasheet) · <a href="https://autosolar.ch/de/lithiumbatterien/1161-lifepo4-batterie-suedbatterie-gm-12-8v-180ah-2304wh.html">Südbatterie GM 180 Ah</a> (and its datasheet).</p>
     </section>
     <section class="card">
-      <div class="ch"><h2>Questions for the call with autosolar.ch</h2><span class="sub">Mon 30.11. · 044 999 01 01</span></div>
+      <div class="ch"><h2>Call with autosolar.ch</h2><span class="sub">Mon 30.11. · <b class="num">044 999 01 01</b></span></div>
+      <div class="call-prog"><span id="call-count"></span><span class="bar"><i id="call-bar"></i></span></div>
+      <div class="call-sec ask">Ask these 7 <span>only they know</span></div>
+      <ol class="call-list" id="call-ask"></ol>
+      <div class="call-sec conf">Just confirm these 6 <span>we think we know, a “ja” is enough</span></div>
+      <ol class="call-list" id="call-conf"></ol>
+      <p class="note">What you type stays in this browser. To share an answer with the others, write it in Messages.</p>
+      <details class="call-det"><summary>Details: the questions in full, with Claude's answers and sources</summary>
       <p class="note">Blue boxes: Claude's own answers from the datasheets and autosolar's pages (29.11.), to compare with what autosolar says. Not checked by anyone yet.</p>
       <ol class="tight calls">
         <li>Until when do the Black Friday prices run? Can you hold the price for a few days while we decide?<div class="cl"><b class="who">Claude</b>Can't know that, it's the shop's call. Both pages only show a SALE badge, no end date (<a href="https://autosolar.ch/de/batterien/1118-batterie-12v-314ah-lifepo4-7640429998545.html">Unitura</a> · <a href="https://autosolar.ch/de/lithiumbatterien/1161-lifepo4-batterie-suedbatterie-gm-12-8v-180ah-2304wh.html">Südbatterie</a>).</div></li>
@@ -763,10 +791,11 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
         <li>Does the battery work with the parts we already have (your MPPT solar charger ML2430, 30 A, from our old van), or do we need new ones?<div class="cl"><b class="who">Claude</b>Yes. Set the ML2430 to “User” with LiFePO4 values: max 14.4 V for the Unitura (<a href="https://autosolar.ch/de/index.php?controller=attachment&amp;id_attachment=305">datasheet</a>), 14.2–14.6 V and float 13.5–13.8 V for the Südbatterie (<a href="https://www.suedbatterie.de/images/joomlaplates/SB_Datenblatt_MG.pdf">datasheet</a>). 14.2 V charge, 13.5 V float, no equalising fits both and the Liontron. One catch with the Unitura: its heater only starts when a charger gives 14–14.2 V and 120–150 W (<a href="https://autosolar.ch/de/index.php?controller=attachment&amp;id_attachment=279">manual 7.4</a>). Two 160 W panels on a grey winter day may give less (assumed); while driving the 30 A booster (~400 W) is plenty.</div></li>
         <li>With a bigger battery, or two batteries, do we need a different solar charger? And can the new battery charge the Liontron, or should both be charged separately?<div class="cl"><b class="who">Claude</b>No new solar charger. Its limit depends on the panels, not the battery: 320 W ÷ 14 V ≈ 23 A, below the ML2430's 30 A. A bigger battery just takes longer to fill. The new battery can charge the Liontron only through a second booster in between (~CHF 189, ~8 % loss); worth it only if the Liontron runs its own circuit, e.g. the fridge. Otherwise: one battery in use, the Liontron charged now and then.</div></li>
         <li>Charging while driving: a separate booster next to the ML2430, or one box for engine, sun and campsite power?<div class="cl"><b class="who">Claude</b>A separate booster next to the ML2430: the <a href="https://autosolar.ch/de/solar/1120-dc-dc-ladegeraet-12v-30a-isoliert-7640429998569.html">Unitura 30 A Ladebooster</a>, CHF 189. The <a href="https://autosolar.ch/de/solar-laderegler/1116-laderegler-30a-dc-dc-mppt-7640429998521.html">3-in-1</a> (CHF 359) only pays off if we want campsite charging too, and its page doesn't say whether the 30 A are shared. The <a href="https://autosolar.ch/de/mppt-laderegler/1114-srne-md-30a-Ladebooster-mit-mppt-7640429998507.html">booster with MPPT</a> (CHF 199) has a weaker solar part than the ML2430 and is too tight for the panels in series.</div></li>
-        <li>Which booster do you recommend for our 2021 Ducato with its smart alternator? Is the Unitura 30 A right, and does it need an ignition wire (D+)?</li>
+        <li>Which booster do you recommend for our 2021 Ducato, if it has a smart alternator (assumed, not checked)? Is the Unitura 30 A right, and does it need an ignition wire (D+)?</li>
         <li>Is there a set price for the battery together with the parts for charging while driving?<div class="cl"><b class="who">Claude</b>Shop-specific. No bundle on the pages. Single prices today: Unitura 999 + booster 189 = <b>CHF 1'188</b>; Südbatterie 1'399 + 189 = <b>CHF 1'588</b>, plus cables, fuse and switch.</div></li>
         <li>Can we pick it up in Oetwil am See, and can we return it if it doesn't fit?<div class="cl"><b class="who">Claude</b>Pickup yes: Mon–Fri 9–17, announce it first (<a href="https://autosolar.ch/de/content/28-oeffnungszeiten">opening hours</a>). Return: within 30 days, but only <b>unopened and unused</b> in the original box, return shipping on us (<a href="https://autosolar.ch/de/content/15-ruecksendungen">Rücksendungen</a> · <a href="https://autosolar.ch/de/content/3-allgemeine-geschaeftsbedingungen">AGB §8</a>). So “doesn't fit” after unpacking is probably not returnable: measure first, or look at it in their <a href="https://autosolar.ch/de/content/60-showroom">showroom</a> when picking it up.</div></li>
       </ol>
+      </details>
     </section>
   </section>
 
@@ -880,6 +909,23 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
   const PANEL = { name: "SOLTURA 160 Pro All-Black", along: 680, across: 1215, thick: 35, kg: 9, chf: 129, sure: false,
     src: "https://autosolar.ch/de/verschiedene-solarpanels/823-soltura-160w-pro-line-solarpanel-von-autosolar-7640429997135.html" };
   const WINDOW_STEPS = []; // build steps, once agreed: { t, d, done }
+  // Call with autosolar.ch (Mon 30.11.): Dani's questions, short and in German. ask = only they can answer;
+  // the others we think we know (think = Claude's answer from the datasheets, see Details on the page).
+  const CALL = [
+    { ask: 1, de: "Bis wann gilt der Black-Friday-Preis? Können Sie ihn uns ein paar Tage reservieren?", en: "Until when is the Black Friday price? Can you hold it for us a few days?" },
+    { ask: 1, de: "Die Unitura 314 Ah, aufrecht stehend: Ist sie 328 oder 206 mm hoch?", en: "Unitura 314 Ah standing upright: is it 328 or 206 mm tall?", hint: "the sources disagree" },
+    { ask: 1, de: "Welchen Ladebooster empfehlen Sie für unseren Ducato, Jahrgang 2021? Passt der Unitura 30 A? Und braucht er ein D+-Kabel, falls der Ducato eine intelligente Lichtmaschine hat?", en: "Which booster for our 2021 Ducato? Is the Unitura 30 A right? Does it need a D+ (ignition) wire if the Ducato has a smart alternator?", hint: "smart alternator: assumed, not checked for our van" },
+    { ask: 1, de: "Gibt es einen Paketpreis für Batterie und Booster zusammen?", en: "A price for battery + booster together?" },
+    { ask: 1, de: "Wie lange ist die Garantie auf die Südbatterie? Und wenn eine kaputtgeht: Wie lange sind wir ohne Batterie?", en: "Warranty on the Südbatterie? If one breaks, how long are we without a battery?" },
+    { ask: 1, de: "Können wir sie zurückgeben, wenn sie nach dem Auspacken nicht passt? Oder vorher im Showroom anschauen?", en: "Can we return it after unpacking if it doesn't fit? Can we see it in the showroom first?" },
+    { ask: 1, de: "Nehmen Sie unsere alte Liontron 100 Ah in Zahlung?", en: "Do you take our old Liontron 100 Ah in part exchange?" },
+    { de: "Welche der beiden würden Sie für Sommer und Winter in einen Ducato einbauen?", en: "Which one would you put in for summer and winter?", think: "Unitura, if it fits inside" },
+    { de: "Die Südbatterie heizt sich im Winter selbst, bevor sie lädt, richtig?", en: "The Südbatterie heats itself before it charges in the cold?", think: "yes, heating mats" },
+    { de: "Funktioniert unser Solarladeregler ML2430 mit der neuen Batterie?", en: "Our ML2430 solar charger works with the new battery?", think: "yes, 14.2 V / 13.5 V" },
+    { de: "Können wir die alte Liontron als Reserve im Van lassen, nicht angeschlossen?", en: "The old Liontron as a backup, never connected: fine?", think: "yes" },
+    { de: "Reicht unser Solarladeregler auch für eine grössere Batterie?", en: "Same solar charger with a bigger battery?", think: "yes, 23 A < 30 A" },
+    { de: "Können wir sie in Oetwil am See abholen?", en: "Pick it up in Oetwil am See?", think: "Mon–Fri 9–17, call first" },
+  ];
   const SHOP = [ // status (buy · bought · decide), item, area, source, qty, unit price CHF (null = unknown)
     ["buy", "MPK VisionStar L Pro 70 × 50", "window", "?", 1, null],
     ["buy", "Electric roof fan with ventilator", "roof", "?", 1, null],
@@ -1320,6 +1366,30 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     else if (e.target.closest("#backdrop, #composer-x")) sheet(null);
   });
   document.addEventListener("keydown", e => { if (e.key === "Escape") sheet(null); });
+
+  /* ---------- call sheet: typed answers stay in this browser ---------- */
+  (function callSheet() {
+    const KEY = "van.call-autosolar-30-11";
+    let saved = {}; try { saved = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) {}
+    const item = (c, i) => `<li><span class="n">${i + 1}</span><div><p class="de">„${esc(c.de)}“</p><p class="en">${esc(c.en)}</p>` +
+      (c.hint ? `<span class="hint">⚠ ${esc(c.hint)}</span>` : "") + (c.think ? `<span class="think">we think: ${esc(c.think)}</span>` : "") +
+      `</div><textarea data-call="${i}" rows="2" placeholder="Their answer …" aria-label="autosolar's answer to question ${i + 1}">${esc(saved[i] || "")}</textarea></li>`;
+    $("call-ask").innerHTML = CALL.map((c, i) => c.ask ? item(c, i) : "").join("");
+    $("call-conf").innerHTML = CALL.map((c, i) => c.ask ? "" : item(c, i)).join("");
+    const count = () => {
+      const boxes = [...document.querySelectorAll("[data-call]")];
+      boxes.forEach(b => b.classList.toggle("filled", b.value.trim() !== ""));
+      const n = boxes.filter(b => b.value.trim()).length;
+      $("call-count").textContent = `${n} of ${CALL.length} answered`;
+      $("call-bar").style.width = (100 * n / CALL.length) + "%";
+    };
+    document.addEventListener("input", e => {
+      const b = e.target.closest && e.target.closest("[data-call]"); if (!b) return;
+      saved[b.dataset.call] = b.value; try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (err) {}
+      count();
+    });
+    count();
+  })();
 
   const VIEWS = ["start", "journal", "todo", "roof", "window", "electrics", "shopping", "old-van", "messages"];
   function show() {
