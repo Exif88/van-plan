@@ -531,6 +531,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
           <li><span class="ic open"></span><span>Heating: something that runs on gas.</span></li>
           <li><span class="ic open"></span><span>Plug-in charging at campsites: not sure yet.</span></li>
           <li><span class="ic open"></span><span>Water kettle on board? (A maybe.)</span></li>
+          <li><span class="ic open"></span><span>Switch off before the battery has to protect itself (Dani: “it should cut off before”).</span></li>
         </ul>
       </section>
       <section class="card">
@@ -541,7 +542,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
           <dt>Solar (comes over)</dt><dd>2 × 160 W mono</dd>
           <dt>Inverter</dt><dd>600 W, pure sine</dd>
           <dt>Charger (“converter”)</dt><dd>model ?</dd>
-          <dt>Solar charger</dt><dd>autosolar MPPT, ML2430 (30 A) or ML2440 (40 A)</dd>
+          <dt>Solar charger</dt><dd>autosolar MPPT ML2430, 30 A</dd>
         </dl>
       </section>
     </div>
@@ -573,7 +574,9 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
         <li>The Unitura is 31 kg and must stand upright in the dry. Do other customers fit it in a Ducato? Where does it usually go?</li>
         <li>Can we keep our old Liontron 100 Ah in the van as a backup without it harming the new battery? What's the simplest safe way?</li>
         <li>Do you take used batteries like our Liontron in part exchange, or do you know who buys them?</li>
-        <li>Does the battery work with the parts we already have (your MPPT solar charger ML2430/ML2440 from our old van), or do we need new ones?</li>
+        <li>Does the battery work with the parts we already have (your MPPT solar charger ML2430, 30 A, from our old van), or do we need new ones?</li>
+        <li>With a bigger battery, or two batteries, do we need a different solar charger? And can the new battery charge the Liontron, or should both be charged separately?</li>
+        <li>Charging while driving: a separate booster next to the ML2430, or one box for engine, sun and campsite power?</li>
         <li>Is there a set price for the battery together with the parts for charging while driving?</li>
         <li>Can we pick it up in Oetwil am See, and can we return it if it doesn't fit?</li>
       </ol>
@@ -680,6 +683,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     { t: "Call autosolar.ch about the battery (Mon 30.11.)", a: "power", s: "check", who: "d" },
     { t: "Which electric roof fan with ventilator", a: "roof", kind: "decision", s: "decide" },
     { t: "Water kettle on board?", a: "power", kind: "decision", s: "decide" },
+    { t: "Switch off before the battery has to protect itself (Dani)", a: "power", kind: "decision", s: "decide" },
     { t: "Old van: what moves over, what we sell, what we scrap", a: "old", kind: "decision", s: "decide", who: "b" },
   ];
   // Solar panels on the roof. Dani thinks the old van's two are this autosolar model (29.11.); sure = measured.
@@ -702,11 +706,12 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     ["open", "Inverter 600 W, 12 V → 230 V pure sine", "", "270"],
     ["open", "2 × solar spoiler mount, white", "", "153"],
     ["open", "MC4 Y-cable set", "", "32"],
-    ["open", "Solar charge controller: autosolar MPPT ML2430 (30 A) or ML2440 (40 A)", "12 / 24 V battery, solar up to 100 V. Which of the two: type sticker on the side", "?"],
+    ["open", "Solar charge controller: autosolar MPPT ML2430 (30 A)", "Up to 400 W of solar at 12 V. Charged the Liontron fine. Dani: probably no new one needed", "?"],
     ["open", "Battery charger (the “converter”)", "Model not known yet", "?"],
     ["not reused", "Roof window 50 × 50", "The new van gets the 70 × 50 and an electric fan", "–"],
   ];
   const JOURNAL = [ // newest first; img = file in img/
+    { date: "2026-11-29", a: "power", title: "Solar charger: it's the ML2430", text: "The type sticker says ML2430: 30 A, up to 400 W of solar at 12 V. It charged the Liontron fine. The red fault light in the photo was from a day the battery had run empty and the Liontron switched itself off to protect itself. Fixed now, but it should cut off before that happens." },
     { date: "2026-11-29", a: "roof", title: "Our panels: SOLTURA 160 Pro All-Black", text: "Dani thinks the two 160 W panels from the old van are autosolar's SOLTURA 160 Pro All-Black: 1215 × 670 × 35 mm, 9 kg. Smaller than we guessed, so ~179 mm stay free in front of the window. Still to measure one." },
     { date: "2026-11-29", a: "power", title: "A new battery, two candidates", text: "We go for a new, bigger house battery for more capacity. On the shortlist: autosolar's own Unitura 314 Ah and the Südbatterie GM 180 Ah that Alex found. Dani calls autosolar.ch on Monday. The fridge, a Dometic CFX5 45, comes over from the old van." },
     { date: "2026-11-29", a: "old", title: "Found: the solar charge controller", text: "An autosolar MPPT charge controller, model ML2430 (30 A) or ML2440 (40 A). 12 or 24 V battery, solar up to 100 V. Whether it moves over is still open.", img: "mppt" },
