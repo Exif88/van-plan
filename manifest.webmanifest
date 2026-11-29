@@ -1,0 +1,15 @@
+{
+  "name": "Ducato Camper Plan",
+  "short_name": "Van Plan",
+  "description": "The plan of our yellow Ducato camper build.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6ead2",
+  "theme_color": "#f6ead2",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
