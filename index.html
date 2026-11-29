@@ -521,6 +521,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
         <ul class="list">
           <li><span class="ic done"></span><span>The house battery charges from the sun and also while driving.</span></li>
           <li><span class="ic done"></span><span>We buy a new, bigger house battery.</span></li>
+          <li><span class="ic done"></span><span>Solar charger: we keep the ML2430 from the old van, unless autosolar advises against it.</span></li>
           <li><span class="ic done"></span><span>Used in summer and winter: the battery must cope with heat and cold.</span></li>
           <li><span class="ic done"></span><span>On the battery: the Dometic CFX5 45 fridge, laptops for working, lights, phones, water pump.</span></li>
           <li><span class="ic done"></span><span>The van's own starter battery at the front is not part of this. It stays as it is.</span></li>
@@ -535,6 +536,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
           <li><span class="ic open"></span><span>Plug-in charging at campsites: not sure yet.</span></li>
           <li><span class="ic open"></span><span>Water kettle on board? (A maybe.)</span></li>
           <li><span class="ic open"></span><span>Switch off before the battery has to protect itself (Dani: “it should cut off before”).</span></li>
+          <li><span class="ic open"></span><span>Inside power: a fuse box, 230 V and 12 V sockets, USB (Dani).</span></li>
         </ul>
       </section>
       <section class="card">
@@ -545,7 +547,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
           <dt>Solar (comes over)</dt><dd>2 × 160 W mono</dd>
           <dt>Inverter</dt><dd>600 W, pure sine</dd>
           <dt>Charger (“converter”)</dt><dd>model ?</dd>
-          <dt>Solar charger</dt><dd>autosolar MPPT ML2430, 30 A</dd>
+          <dt>Solar charger (comes over)</dt><dd>autosolar MPPT ML2430, 30 A</dd>
         </dl>
       </section>
     </div>
@@ -581,6 +583,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
         <li>Does the battery work with the parts we already have (your MPPT solar charger ML2430, 30 A, from our old van), or do we need new ones?<div class="cl"><b class="who">Claude</b>Yes. Set the ML2430 to “User” with LiFePO4 values: max 14.4 V for the Unitura (<a href="https://autosolar.ch/de/index.php?controller=attachment&amp;id_attachment=305">datasheet</a>), 14.2–14.6 V and float 13.5–13.8 V for the Südbatterie (<a href="https://www.suedbatterie.de/images/joomlaplates/SB_Datenblatt_MG.pdf">datasheet</a>). 14.2 V charge, 13.5 V float, no equalising fits both and the Liontron. One catch with the Unitura: its heater only starts when a charger gives 14–14.2 V and 120–150 W (<a href="https://autosolar.ch/de/index.php?controller=attachment&amp;id_attachment=279">manual 7.4</a>). Two 160 W panels on a grey winter day may give less (assumed); while driving the 30 A booster (~400 W) is plenty.</div></li>
         <li>With a bigger battery, or two batteries, do we need a different solar charger? And can the new battery charge the Liontron, or should both be charged separately?<div class="cl"><b class="who">Claude</b>No new solar charger. Its limit depends on the panels, not the battery: 320 W ÷ 14 V ≈ 23 A, below the ML2430's 30 A. A bigger battery just takes longer to fill. The new battery can charge the Liontron only through a second booster in between (~CHF 189, ~8 % loss); worth it only if the Liontron runs its own circuit, e.g. the fridge. Otherwise: one battery in use, the Liontron charged now and then.</div></li>
         <li>Charging while driving: a separate booster next to the ML2430, or one box for engine, sun and campsite power?<div class="cl"><b class="who">Claude</b>A separate booster next to the ML2430: the <a href="https://autosolar.ch/de/solar/1120-dc-dc-ladegeraet-12v-30a-isoliert-7640429998569.html">Unitura 30 A Ladebooster</a>, CHF 189. The <a href="https://autosolar.ch/de/solar-laderegler/1116-laderegler-30a-dc-dc-mppt-7640429998521.html">3-in-1</a> (CHF 359) only pays off if we want campsite charging too, and its page doesn't say whether the 30 A are shared. The <a href="https://autosolar.ch/de/mppt-laderegler/1114-srne-md-30a-Ladebooster-mit-mppt-7640429998507.html">booster with MPPT</a> (CHF 199) has a weaker solar part than the ML2430 and is too tight for the panels in series.</div></li>
+        <li>Which booster do you recommend for our 2021 Ducato with its smart alternator? Is the Unitura 30 A right, and does it need an ignition wire (D+)?</li>
         <li>Is there a set price for the battery together with the parts for charging while driving?<div class="cl"><b class="who">Claude</b>Shop-specific. No bundle on the pages. Single prices today: Unitura 999 + booster 189 = <b>CHF 1'188</b>; Südbatterie 1'399 + 189 = <b>CHF 1'588</b>, plus cables, fuse and switch.</div></li>
         <li>Can we pick it up in Oetwil am See, and can we return it if it doesn't fit?<div class="cl"><b class="who">Claude</b>Pickup yes: Mon–Fri 9–17, announce it first (<a href="https://autosolar.ch/de/content/28-oeffnungszeiten">opening hours</a>). Return: within 30 days, but only <b>unopened and unused</b> in the original box, return shipping on us (<a href="https://autosolar.ch/de/content/15-ruecksendungen">Rücksendungen</a> · <a href="https://autosolar.ch/de/content/3-allgemeine-geschaeftsbedingungen">AGB §8</a>). So “doesn't fit” after unpacking is probably not returnable: measure first, or look at it in their <a href="https://autosolar.ch/de/content/60-showroom">showroom</a> when picking it up.</div></li>
       </ol>
@@ -677,6 +680,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     { t: "Roof order: electric fan · 2 panels · window", a: "roof", kind: "decision", s: "done", date: "2026-11-29" },
     { t: "No cross member is cut", a: "roof", kind: "decision", s: "done", date: "2026-11-29" },
     { t: "House battery also charges while driving", a: "power", kind: "decision", s: "done", date: "2026-11-29" },
+    { t: "Solar charger: keep the ML2430 from the old van, unless autosolar advises against it", a: "power", kind: "decision", s: "done", date: "2026-11-29" },
     { t: "We buy a new, bigger house battery", a: "power", kind: "decision", s: "done", date: "2026-11-29" },
     { t: "Fridge: the Dometic CFX5 45 from the old van comes over", a: "power", kind: "decision", s: "done", date: "2026-11-29" },
     { t: "Used in summer and winter: the battery must cope with heat and cold", a: "power", kind: "decision", s: "done", date: "2026-11-29" },
@@ -687,6 +691,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     { t: "Call autosolar.ch about the battery (Mon 30.11.)", a: "power", s: "check", who: "d" },
     { t: "Which electric roof fan with ventilator", a: "roof", kind: "decision", s: "decide" },
     { t: "Water kettle on board?", a: "power", kind: "decision", s: "decide" },
+    { t: "Inside power: a fuse box, 230 V and 12 V sockets, USB (Dani)", a: "power", kind: "decision", s: "decide" },
     { t: "Switch off before the battery has to protect itself (Dani)", a: "power", kind: "decision", s: "decide" },
     { t: "Old van: what moves over, what we sell, what we scrap", a: "old", kind: "decision", s: "decide", who: "b" },
   ];
@@ -699,6 +704,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     ["buy", "MPK VisionStar L Pro 70 × 50", "window", "?", 1, null],
     ["buy", "Electric roof fan with ventilator", "roof", "?", 1, null],
     ["decide", "New house battery (Unitura 314 Ah or Südbatterie GM 180 Ah)", "power", "autosolar.ch", 1, null],
+    ["decide", "DC-DC booster 30 A for charging while driving (Claude suggests: Unitura 12 V 30 A isolated)", "power", "autosolar.ch", 1, 189],
   ];
   const PARTS = [ // status, part, note, price paid
     ["move", "2 × AutoSolar 160 W mono panel", "Back on the new roof, between fan and window", "320"],
@@ -707,11 +713,12 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     ["open", "Inverter 600 W, 12 V → 230 V pure sine", "", "270"],
     ["open", "2 × solar spoiler mount, white", "", "153"],
     ["open", "MC4 Y-cable set", "", "32"],
-    ["open", "Solar charge controller: autosolar MPPT ML2430 (30 A)", "Up to 400 W of solar at 12 V. Charged the Liontron fine. Dani: probably no new one needed", "?"],
+    ["move", "Solar charge controller: autosolar MPPT ML2430 (30 A)", "Stays, already set to LiFePO4. Unless autosolar advises against it", "?"],
     ["open", "Battery charger (the “converter”)", "Model not known yet", "?"],
     ["not reused", "Roof window 50 × 50", "The new van gets the 70 × 50 and an electric fan", "–"],
   ];
   const JOURNAL = [ // newest first; img = file in img/
+    { date: "2026-11-29", a: "power", title: "The ML2430 stays", text: "No money where we don't have to spend it: the ML2430 from the old van keeps charging from the sun, unless autosolar advises against it on Monday. It is already set to LiFePO4. For charging while driving we ask autosolar which booster they recommend." },
     { date: "2026-11-29", a: "power", title: "Solar charger: it's the ML2430", text: "The type sticker says ML2430: 30 A, up to 400 W of solar at 12 V. It charged the Liontron fine. The red fault light in the photo was from a day the battery had run empty and the Liontron switched itself off to protect itself. Fixed now, but it should cut off before that happens." },
     { date: "2026-11-29", a: "roof", title: "Our panels: SOLTURA 160 Pro All-Black", text: "Dani thinks the two 160 W panels from the old van are autosolar's SOLTURA 160 Pro All-Black: 1215 × 680 × 35 mm, 9 kg (we plan with 680, the safe side). Shorter across than we guessed; ~159 mm stay free in front of the window. Still to measure one." },
     { date: "2026-11-29", a: "power", title: "A new battery, two candidates", text: "We go for a new, bigger house battery for more capacity. On the shortlist: autosolar's own Unitura 314 Ah and the Südbatterie GM 180 Ah that Alex found. Dani calls autosolar.ch on Monday. The fridge, a Dometic CFX5 45, comes over from the old van." },
