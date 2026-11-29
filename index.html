@@ -189,7 +189,12 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; color: va
 .call-prog .bar i { display: block; height: 100%; width: 0; background: var(--olive); transition: width .2s; }
 .call-sec { display: flex; align-items: baseline; gap: 10px; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; font-weight: 800; padding: 4px 0 6px; border-bottom: 3px solid currentColor; margin-top: 4px; }
 .call-sec span { letter-spacing: 0; text-transform: none; font-weight: 700; color: var(--muted); font-size: 12.5px; }
-.call-sec.ask { color: var(--rust); } .call-sec.conf { color: var(--olive); }
+.call-sec.ask { color: var(--rust); } .call-sec.conf { color: var(--olive); } .call-sec.have { color: #2f6f8a; }
+.call-have { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 28px; }
+.call-have li { display: grid; grid-template-columns: minmax(0, 1fr) 120px; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 2px dashed var(--line); }
+.call-have .de { font-weight: 800; font-size: 14.5px; line-height: 1.35; } .call-have .en { color: var(--muted); font-size: 12.5px; }
+.call-have .pill { justify-self: end; }
+@media (max-width: 900px) { .call-have { grid-template-columns: minmax(0, 1fr); } }
 .call-list { margin: 0; padding: 0; list-style: none; display: grid; }
 .call-list li { display: grid; grid-template-columns: 24px minmax(0, 1.4fr) minmax(240px, 1fr); gap: 12px; align-items: start; padding: 10px 0; border-bottom: 2px dashed var(--line); }
 .call-list .n { font: 700 13px var(--f-mono); color: var(--muted); padding-top: 3px; }
@@ -777,6 +782,8 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
       <ol class="call-list" id="call-ask"></ol>
       <div class="call-sec conf">Just confirm these 6 <span>we think we know, a “ja” is enough</span></div>
       <ol class="call-list" id="call-conf"></ol>
+      <div class="call-sec have">What we already have <span>to tell them if it matters</span></div>
+      <ul class="call-have" id="call-have"></ul>
       <p class="note">What you type stays in this browser. To share an answer with the others, write it in Messages.</p>
       <details class="call-det"><summary>Details: the questions in full, with Claude's answers and sources</summary>
       <p class="note">Blue boxes: Claude's own answers from the datasheets and autosolar's pages (29.11.), to compare with what autosolar says. Not checked by anyone yet.</p>
@@ -925,6 +932,17 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     { de: "Können wir die alte Liontron als Reserve im Van lassen, nicht angeschlossen?", en: "The old Liontron as a backup, never connected: fine?", think: "yes" },
     { de: "Reicht unser Solarladeregler auch für eine grössere Batterie?", en: "Same solar charger with a bigger battery?", think: "yes, 23 A < 30 A" },
     { de: "Können wir sie in Oetwil am See abholen?", en: "Pick it up in Oetwil am See?", think: "Mon–Fri 9–17, call first" },
+  ];
+  // What we already have, for the call (from PARTS and docs/electrical.md); st = status as on the page
+  const CALL_HAVE = [
+    { de: "Fiat Ducato L2H2, Jahrgang 2021", en: "The new van", st: ["ok", "our van"] },
+    { de: "2 × Solarpanel 160 W mono von Ihnen, wahrscheinlich SOLTURA 160 Pro All-Black", en: "2 × 160 W mono panels from autosolar (Dani thinks the SOLTURA 160 Pro All-Black)", st: ["ok", "comes over"] },
+    { de: "Solarladeregler MPPT ML2430, 30 A, von Ihnen, auf LiFePO4 eingestellt", en: "autosolar MPPT ML2430 solar charger, 30 A, set to LiFePO4", st: ["ok", "comes over"] },
+    { de: "Lithiumbatterie Liontron LiFePO4 12,8 V, 100 Ah", en: "Liontron LiFePO4 12.8 V 100 Ah battery", st: ["warn", "sell or backup"] },
+    { de: "Wechselrichter 600 W, reiner Sinus, 12 → 230 V (Ihr inv600wSin)", en: "600 W pure-sine inverter, autosolar inv600wSin", st: ["mute", "open"] },
+    { de: "Ladegerät 230 V → Batterie, Modell unbekannt", en: "Battery charger (the “converter”), model not known", st: ["mute", "model ?"] },
+    { de: "Kompressor-Kühlbox Dometic CFX5 45, 12/24 V", en: "Dometic CFX5 45 compressor fridge", st: ["ok", "comes over"] },
+    { de: "MC4-Y-Kabel-Set und 2 × Solar-Haltespoiler, weiss", en: "MC4 Y-cable set and 2 white spoiler mounts", st: ["mute", "open"] },
   ];
   const SHOP = [ // status (buy · bought · decide), item, area, source, qty, unit price CHF (null = unknown)
     ["buy", "MPK VisionStar L Pro 70 × 50", "window", "?", 1, null],
@@ -1376,6 +1394,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
       `</div><textarea data-call="${i}" rows="2" placeholder="Their answer …" aria-label="autosolar's answer to question ${i + 1}">${esc(saved[i] || "")}</textarea></li>`;
     $("call-ask").innerHTML = CALL.map((c, i) => c.ask ? item(c, i) : "").join("");
     $("call-conf").innerHTML = CALL.map((c, i) => c.ask ? "" : item(c, i)).join("");
+    $("call-have").innerHTML = CALL_HAVE.map(h => `<li><div><p class="de">${esc(h.de)}</p><p class="en">${esc(h.en)}</p></div><span class="pill ${h.st[0]}">${esc(h.st[1])}</span></li>`).join("");
     const count = () => {
       const boxes = [...document.querySelectorAll("[data-call]")];
       boxes.forEach(b => b.classList.toggle("filled", b.value.trim() !== ""));
