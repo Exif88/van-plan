@@ -188,6 +188,30 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; color: va
 .keys.grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .key { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 14px; }
 .key svg { width: 54px; height: 22px; }
+/* roof & solar: one big yellow sheet (picked 29.11., roof-solar v1 A) */
+.roof-cols { grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); }
+@media (max-width: 1050px) { .roof-cols { grid-template-columns: minmax(0, 1fr); } }
+.roof-side { display: grid; gap: 22px; min-width: 0; }
+.pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.keys.line { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 13px; }
+.keys.line .key { display: flex; align-items: center; gap: 8px; }
+.keys.line .key i { width: 30px; height: 14px; border-radius: 3px; flex: none; }
+.keys.line .key i.dash { border: 2px dashed var(--brown); border-radius: 4px; }
+.rtiles { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.rtile { background: #4a2e1c; border-radius: 16px; padding: 14px 16px; display: grid; gap: 2px; min-width: 0; }
+.rtile b { font-family: var(--f-mono); font-size: clamp(1.3rem, 2.2vw, 1.9rem); line-height: 1.1; color: var(--van); white-space: nowrap; }
+.rtile.o b { color: var(--orange); }
+.rtile span { color: var(--line); font-size: 13px; font-weight: 700; }
+@media (max-width: 520px) { .rtiles { gap: 8px; } .rtile { padding: 10px 12px; } }
+.rrule { color: var(--line); font-weight: 700; font-size: 14px; padding-left: 12px; border-left: 5px solid var(--rust); }
+.ptab { display: grid; }
+.ptab .pr { display: grid; grid-template-columns: minmax(0, 1fr) 156px 30px 44px; gap: 12px; align-items: center; padding: 9px 0; border-bottom: 2px dashed var(--line); font-variant-numeric: tabular-nums; }
+.ptab .pr:last-child { border-bottom: 0; }
+.ptab .pr.hd { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 800; border-bottom: 2px solid var(--line2); padding-top: 0; }
+.ptab .pr > span { min-width: 0; } .ptab .r { text-align: right; font-weight: 700; } .ptab .mono { font-family: var(--f-mono); }
+.ptab b { display: block; font-weight: 800; } .ptab small { color: var(--muted); font-size: 12.5px; }
+.ptab .pr.ours { background: #fdf0d4; margin: 0 -10px; padding-inline: 10px; border-radius: 10px; }
+@media (max-width: 520px) { .ptab .pr { grid-template-columns: minmax(0, 1fr) 132px 40px; } .ptab .r.mono { font-size: 12px; } .ptab .kg { display: none; } }
 /* rear bay: one card, five build steps, from above or from the side (picked 29.11., window-bay v2 A) */
 .bay-views { display: grid; grid-template-columns: 1fr 1fr; border: 3px solid var(--brown); border-radius: 16px; overflow: hidden; }
 .bay-views button { all: unset; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 14px; font-weight: 800; font-size: 17px; color: var(--muted); }
@@ -415,35 +439,34 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
 
   <!-- ================= ROOF ================= -->
   <section class="view" id="v-roof" hidden>
-    <div class="cols">
+    <div class="cols roof-cols">
       <section class="card">
-        <div class="ch"><h2>Roof from above, to scale (mm)</h2><span class="pill warn">panel and fan sizes assumed</span></div>
+        <div class="ch"><h2>Roof from above, to scale</h2><span class="pills"><span class="pill ok">order decided</span><span class="pill warn">fan size assumed · panel size: measure</span></span></div>
         <span class="swipe">↔ Swipe the drawing</span>
-        <div class="draw"><svg id="roofsvg" viewBox="-820 -330 3820 2560" style="min-width:620px" role="img" aria-label="To-scale top view of the roof"></svg></div>
-        <div class="keys grid">
-          <div class="key"><svg viewBox="0 0 54 22"><rect x="20" y="0" width="12" height="22" fill="#c4452a"/></svg><span><b>Cross member</b> under the roof skin. Never cut.</span></div>
-          <div class="key"><svg viewBox="0 0 54 22"><rect x="4" y="3" width="46" height="16" rx="2" fill="#2d3a4a"/></svg><span><b>Solar panel</b> 1480 × 680 (assumed)</span></div>
-          <div class="key"><svg viewBox="0 0 54 22"><rect x="10" y="2" width="34" height="18" rx="3" fill="#8cc3d9"/></svg><span><b>Hole</b> cut into the roof</span></div>
-          <div class="key"><svg viewBox="0 0 54 22"><rect x="4" y="3" width="46" height="16" rx="4" fill="none" stroke="#3b2314" stroke-width="2" stroke-dasharray="7 4"/></svg><span><b>Hood</b> of window or fan, on the roof</span></div>
+        <div class="draw"><svg id="roofsvg" viewBox="-860 -330 3880 2800" style="min-width:620px" role="img" aria-label="To-scale top view of the roof"></svg></div>
+        <div class="keys line">
+          <span class="key"><i style="background:#c4452a;width:9px"></i><span><b>Cross member</b> under the skin, never cut</span></span>
+          <span class="key"><i style="background:#2d3a4a"></i><span><b>Solar panel</b> 160 W</span></span>
+          <span class="key"><i style="background:#8cc3d9"></i><span><b>Hole</b> cut into the roof</span></span>
+          <span class="key"><i class="dash"></i><span><b>Hood</b> on the roof</span></span>
         </div>
       </section>
-      <section class="card">
-        <h2>Front to back</h2>
-        <div class="rows order">
-          <div class="row hd"><span>Bay</span><span>What</span><span class="r">Length</span></div>
-          <div class="row"><span>1 · 640</span><span class="nm">Electric roof fan, cutout ~400 × 400</span><span class="r">~580 hood</span></div>
-          <div class="row"><span>1–2</span><span class="nm">Solar panel 1 (160 W)</span><span class="r">680</span></div>
-          <div class="row"><span>2–3</span><span class="nm">Solar panel 2 (160 W)</span><span class="r">680</span></div>
-          <div class="row"><span>4 · 660</span><span class="nm">Roof window 70 × 50</span><span class="r">583 hood</span></div>
-        </div>
-        <dl class="kv">
-          <dt>Fan hood → panel 1</dt><dd>~30 mm</dd>
-          <dt>Panel 1 → panel 2</dt><dd>20 mm</dd>
-          <dt>Panel 2 → window hood</dt><dd>~158 mm</dd>
-          <dt>Solar power</dt><dd>320 W</dd>
-        </dl>
-        <p class="note">It fits, but only just. The real panel size and the spoiler mounts can still change it, so measure the old panels. A third panel has no room in this order. Panels can't cover the fan: it needs open air above it.</p>
-      </section>
+      <div class="roof-side">
+        <section class="card dark">
+          <div class="rtiles">
+            <div class="rtile"><b>320 W</b><span>2 × 160 W from the old van</span></div>
+            <div class="rtile"><b>700 × 500</b><span>window hole, 500 along the van</span></div>
+            <div class="rtile"><b>~400×400</b><span>fan cutout, bay 1</span></div>
+            <div class="rtile o"><b id="roof-back">–</b><span>mm left at the back</span></div>
+          </div>
+          <p class="rrule">Never cut a cross member. Fan · panel · panel · window, front to back.</p>
+        </section>
+        <section class="card">
+          <div class="ch"><h2>Panel size</h2><span class="pill warn">measure one</span></div>
+          <div class="ptab" id="roof-panels"></div>
+          <p class="note" id="roof-panel-note"></p>
+        </section>
+      </div>
     </div>
   </section>
 
@@ -658,6 +681,13 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     { t: "Water kettle on board?", a: "power", kind: "decision", s: "decide" },
     { t: "Old van: what moves over, what we sell, what we scrap", a: "old", kind: "decision", s: "decide", who: "b" },
   ];
+  // Solar panels on the roof. Dani thinks the old van's two are this autosolar model (29.11.); sure = measured.
+  const PANEL = { name: "SOLTURA 160 Pro All-Black", along: 670, across: 1215, thick: 35, kg: 9, chf: 129, sure: false,
+    src: "https://autosolar.ch/de/verschiedene-solarpanels/823-soltura-160w-pro-line-solarpanel-von-autosolar-7640429997135.html" };
+  const PANEL_OTHERS = [ // other 160 W panels autosolar.ch lists (29.11.), for comparison only
+    { name: "SOLTURA 160 Pro semiflexible", note: "other type, 3 mm thin", along: 540, across: 1550, thick: 3, kg: 5, chf: 199,
+      src: "https://autosolar.ch/de/verschiedene-solarpanels/883-soltura-160w-pro-semiflexibles-solarpanel-mit-alukern-autosolar-7640429997081.html" },
+  ];
   const WINDOW_STEPS = []; // build steps, once agreed: { t, d, done }
   const SHOP = [ // status (buy · bought · decide), item, area, source, qty, unit price CHF (null = unknown)
     ["buy", "MPK VisionStar L Pro 70 × 50", "window", "?", 1, null],
@@ -676,6 +706,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     ["not reused", "Roof window 50 × 50", "The new van gets the 70 × 50 and an electric fan", "–"],
   ];
   const JOURNAL = [ // newest first; img = file in img/
+    { date: "2026-11-29", a: "roof", title: "Our panels: SOLTURA 160 Pro All-Black", text: "Dani thinks the two 160 W panels from the old van are autosolar's SOLTURA 160 Pro All-Black: 1215 × 670 × 35 mm, 9 kg. Smaller than we guessed, so ~179 mm stay free in front of the window. Still to measure one." },
     { date: "2026-11-29", a: "power", title: "A new battery, two candidates", text: "We go for a new, bigger house battery for more capacity. On the shortlist: autosolar's own Unitura 314 Ah and the Südbatterie GM 180 Ah that Alex found. Dani calls autosolar.ch on Monday. The fridge, a Dometic CFX5 45, comes over from the old van." },
     { date: "2026-11-29", a: "old", title: "Found: the solar charge controller", text: "An autosolar MPPT charge controller, model ML2430 (30 A) or ML2440 (40 A). 12 or 24 V battery, solar up to 100 V. Whether it moves over is still open.", img: "mppt" },
     { date: "2026-11-29", title: "Messages are live", text: "The Messages tab writes to our own little database: who's writing, to-do / idea / change / note, where in the van, and a photo. No account needed, just the van code." },
@@ -831,35 +862,70 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
 
   /* ---------- roof drawing (mm; x along the van from the first member, y across) ---------- */
   (function drawRoof() {
-    const svg = $("roofsvg"), W = 1950, MID = W / 2, PL = 1480;
-    const C = { roof: "#efe0c2", cab: "#e3cfae", rib: "#c4452a", ink: "#3b2314", muted: "#8a6a4e", panel: "#2d3a4a", cell: "#46576b", glass: "#8cc3d9", fan: "#8a7d6e" };
+    // mm, top view: x along the van (0 = rear face of the cab member), y across. Roof in the van's yellow.
+    const svg = $("roofsvg"), W = 1950, MID = W / 2, PA = PANEL.along, PL = PANEL.across;
+    const C = { roof: "#f6d873", cab: "#e9c35a", rib: "#c4452a", ink: "#3b2314", muted: "#8a6a4e", panel: "#2d3a4a", cell: "#46576b", glass: "#8cc3d9", fan: "#8a7d6e", orange: "#e8892b", paper: "#fff7e6" };
+    const T = (x, y, s, fs, fill, o) => el("text", Object.assign({ x, y, "text-anchor": "middle", "font-size": fs, fill }, o || {}), svg, s);
+    const tag = (x, y, s) => { const w = s.length * 25 + 44;
+      el("rect", { x: x - w / 2, y: y - 38, width: w, height: 56, rx: 28, fill: C.paper, stroke: C.orange, "stroke-width": 6 }, svg);
+      T(x, y, s, 40, C.orange, { "font-weight": 700 }); };
     el("rect", { x: -650, y: 0, width: 3520, height: W, rx: 120, fill: C.roof, stroke: C.ink, "stroke-width": 10 }, svg);
     el("path", { d: `M0 0 H-530 Q-650 0 -650 120 V${W - 120} Q-650 ${W} -530 ${W} H0 Z`, fill: C.cab }, svg);
-    el("text", { x: -325, y: MID, "text-anchor": "middle", "font-size": 64, fill: C.muted, transform: `rotate(-90 -325 ${MID})` }, svg, "cab roof · curved");
+    T(-325, MID, "cab roof · curved", 60, C.muted, { transform: `rotate(-90 -325 ${MID})` });
     el("rect", { x: 0, y: 125, width: 2820, height: 1700, fill: "none", stroke: C.muted, "stroke-width": 5, "stroke-dasharray": "24 18" }, svg);
-    el("text", { x: 2950, y: MID, "text-anchor": "middle", "font-size": 60, fill: C.muted, transform: `rotate(90 2950 ${MID})` }, svg, "rear · doors");
+    T(2950, MID, "rear · doors", 58, C.muted, { transform: `rotate(90 2950 ${MID})` });
     [0, 690, 1420, 2110, 2820].forEach(x => el("rect", { x, y: 0, width: 50, height: W, fill: C.rib, opacity: 0.85 }, svg));
     [[50, 690, 640], [740, 1420, 680], [1470, 2110, 640], [2160, 2820, 660]].forEach(([a, b, d]) => {
-      el("line", { x1: a, y1: -110, x2: b, y2: -110, stroke: C.ink, "stroke-width": 5 }, svg);
-      [a, b].forEach(x => el("line", { x1: x, y1: -150, x2: x, y2: -70, stroke: C.ink, "stroke-width": 5 }, svg));
-      el("text", { x: (a + b) / 2, y: -140, "text-anchor": "middle", "font-size": 72, fill: C.ink }, svg, d);
+      el("path", { d: `M${a} -110 H${b} M${a} -150 V-70 M${b} -150 V-70`, stroke: C.ink, "stroke-width": 5 }, svg);
+      T((a + b) / 2, -140, d, 72, C.ink);
     });
-    el("text", { x: -650, y: -250, "font-size": 60, fill: C.muted }, svg, "← front");
-    el("text", { x: -760, y: MID, "text-anchor": "middle", "font-size": 56, fill: C.muted, transform: `rotate(-90 -760 ${MID})` }, svg, "flat ~1700 (measure)");
+    T(-650, -250, "← front", 60, C.muted, { "text-anchor": "start" });
+    el("path", { d: "M-760 125 V1825 M-800 125 H-720 M-800 1825 H-720", stroke: C.muted, "stroke-width": 5 }, svg);
+    T(-790, MID, "flat ~1700 · measure", 54, C.muted, { transform: `rotate(-90 -790 ${MID})` });
+    // fan
     el("rect", { x: 50, y: MID - 290, width: 580, height: 580, rx: 60, fill: "none", stroke: C.ink, "stroke-width": 6, "stroke-dasharray": "28 14" }, svg);
-    el("rect", { x: 140, y: MID - 200, width: 400, height: 400, rx: 12, fill: C.fan }, svg);
-    el("circle", { cx: 340, cy: MID, r: 140, fill: "none", stroke: "#fff", "stroke-width": 8, opacity: 0.7 }, svg);
-    el("text", { x: 340, y: MID + 20, "text-anchor": "middle", "font-size": 56, fill: "#fff" }, svg, "fan");
-    [[660, 1340], [1360, 2040]].forEach(([x0, x1]) => {
-      const y0 = MID - PL / 2, y1 = MID + PL / 2;
-      el("rect", { x: x0, y: y0, width: x1 - x0, height: PL, fill: C.panel, rx: 10 }, svg);
-      for (let i = 1; i < 6; i++) el("line", { x1: x0 + 14, y1: y0 + PL * i / 6, x2: x1 - 14, y2: y0 + PL * i / 6, stroke: C.cell, "stroke-width": 6 }, svg);
-      for (let i = 1; i < 3; i++) el("line", { x1: x0 + (x1 - x0) * i / 3, y1: y0 + 14, x2: x0 + (x1 - x0) * i / 3, y2: y1 - 14, stroke: C.cell, "stroke-width": 6 }, svg);
-      el("text", { x: (x0 + x1) / 2, y: MID + 22, "text-anchor": "middle", "font-size": 64, fill: "#fff" }, svg, "160 W");
+    el("rect", { x: 140, y: MID - 200, width: 400, height: 400, rx: 14, fill: C.fan }, svg);
+    for (let i = 0; i < 4; i++) el("path", { d: `M340 ${MID} q60 -110 0 -140`, transform: `rotate(${i * 90} 340 ${MID})`, fill: "none", stroke: "#fff", "stroke-width": 12, "stroke-linecap": "round", opacity: 0.8 }, svg);
+    el("circle", { cx: 340, cy: MID, r: 150, fill: "none", stroke: "#fff", "stroke-width": 8, opacity: 0.6 }, svg);
+    T(340, MID + 250, "fan", 56, C.ink, { "font-weight": 700 });
+    // panels: long side across the van
+    const X1 = 660, X2 = X1 + PA + 20, END = X2 + PA, HOOD = 2198.5, back = Math.round(HOOD - END);
+    [X1, X2].forEach(x0 => {
+      const y0 = MID - PL / 2;
+      el("rect", { x: x0 + 10, y: y0 + 14, width: PA, height: PL, rx: 10, fill: C.ink, opacity: 0.18 }, svg);
+      el("rect", { x: x0, y: y0, width: PA, height: PL, rx: 10, fill: C.panel, stroke: "#1d2631", "stroke-width": 6 }, svg);
+      for (let i = 1; i < 9; i++) el("line", { x1: x0 + 12, y1: y0 + PL * i / 9, x2: x0 + PA - 12, y2: y0 + PL * i / 9, stroke: C.cell, "stroke-width": 5 }, svg);
+      for (let i = 1; i < 4; i++) el("line", { x1: x0 + PA * i / 4, y1: y0 + 12, x2: x0 + PA * i / 4, y2: y0 + PL - 12, stroke: C.cell, "stroke-width": 5 }, svg);
+      el("path", { d: `M${x0 + 30} ${y0 + 30} l${PA * 0.35} 0 l${-PA * 0.22} ${PL * 0.2} z`, fill: "#fff", opacity: 0.06 }, svg);
+      el("rect", { x: x0 + PA / 2 - 150, y: MID - 62, width: 300, height: 150, rx: 20, fill: C.panel }, svg);
+      T(x0 + PA / 2, MID + 14, "160 W", 70, "#fff", { "font-weight": 700 });
+      T(x0 + PA / 2, MID + 74, `${PL} × ${PA}`, 44, "#c9d6e3");
     });
-    el("rect", { x: 2198.5, y: MID - 407.5, width: 583, height: 815, fill: "none", stroke: C.ink, "stroke-width": 6, "stroke-dasharray": "28 14", rx: 40 }, svg);
-    el("rect", { x: 2240, y: MID - 350, width: 500, height: 700, fill: C.glass, rx: 16 }, svg);
-    el("text", { x: 2490, y: MID + 20, "text-anchor": "middle", "font-size": 56, fill: C.ink }, svg, "window");
+    // window
+    el("rect", { x: HOOD, y: MID - 407.5, width: 583, height: 815, rx: 40, fill: "none", stroke: C.ink, "stroke-width": 6, "stroke-dasharray": "28 14" }, svg);
+    el("rect", { x: 2240, y: MID - 350, width: 500, height: 700, rx: 16, fill: C.glass }, svg);
+    el("path", { d: `M2280 ${MID - 300} l140 0 l-110 220 z`, fill: "#fff", opacity: 0.35 }, svg);
+    T(2490, MID + 6, "window", 60, C.ink, { "font-weight": 700 });
+    T(2490, MID + 70, "700 × 500", 46, C.ink);
+    // along the van: parts in brown, room left in orange
+    const y = W + 150;
+    [[50, 630, "~580", C.ink], [630, X1, String(X1 - 630), C.orange], [X1, X1 + PA, String(PA), C.ink], [X1 + PA, X2, "20", C.orange],
+     [X2, END, String(PA), C.ink], [END, HOOD, "~" + back, C.orange], [HOOD, HOOD + 583, "583", C.ink]].forEach(([a, b, s, col]) => {
+      el("path", { d: `M${a} ${y} H${b} M${a} ${y - 34} V${y + 34} M${b} ${y - 34} V${y + 34}`, stroke: col, "stroke-width": 6 }, svg);
+      if (b - a < 100) T((a + b) / 2, y + 110, s, 52, col, { "font-weight": 700 }); else T((a + b) / 2, y - 26, s, 56, col, { "font-weight": 700 });
+    });
+    T(-650, y + 16, "along the van", 50, C.muted, { "text-anchor": "start" });
+    T(-650, y + 210, "orange = room left between the parts", 46, C.orange, { "text-anchor": "start", "font-weight": 700 });
+    if (!PANEL.sure) tag(X1 + PA + 10, MID - PL / 2 - 70, "panel size: measure");
+    tag(340, MID - 360, "hood: measure");
+    // side card
+    $("roof-back").textContent = "~" + back;
+    const row = (p, ours) => `<div class="pr${ours ? " ours" : ""}"><span><b>${esc(p.name)}</b><small>${ours ? "ours, Dani thinks" : esc(p.note)} · <a href="${p.src}" target="_blank" rel="noopener">autosolar.ch</a></small></span>` +
+      `<span class="r mono">${p.across} × ${p.along} × ${p.thick}</span><span class="r kg">${p.kg}</span><span class="r">${p.chf}</span></div>`;
+    $("roof-panels").innerHTML = `<div class="pr hd"><span>Panel</span><span class="r">Size mm</span><span class="r kg">kg</span><span class="r">CHF</span></div>` +
+      row(PANEL, true) + PANEL_OTHERS.map(p => row(p, false)).join("");
+    $("roof-panel-note").textContent = `Dani thinks the old van's two “AutoSolar 160 Watt Solarpanel” (CHF 160 each back then) are the ${PANEL.name}. ` +
+      `autosolar lists it as ${PANEL.across} × ${PANEL.along}; one line on the same page says ${PANEL.along + 10}, which would leave ~${back - 20} mm at the back. Measure one before gluing.`;
   })();
 
   /* ---------- rear bay: five build steps, from above or from the side (picked 29.11., window-bay v2 A) ----------
