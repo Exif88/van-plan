@@ -188,6 +188,32 @@ blockquote cite { display: block; margin-top: 6px; font-style: normal; color: va
 .keys.grid { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .key { display: grid; grid-template-columns: 54px minmax(0, 1fr); gap: 12px; align-items: center; font-size: 14px; }
 .key svg { width: 54px; height: 22px; }
+/* rear bay: one card, five build steps, from above or from the side (picked 29.11., window-bay v2 A) */
+.bay-views { display: grid; grid-template-columns: 1fr 1fr; border: 3px solid var(--brown); border-radius: 16px; overflow: hidden; }
+.bay-views button { all: unset; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 12px 14px; font-weight: 800; font-size: 17px; color: var(--muted); }
+.bay-views button + button { border-left: 3px solid var(--brown); }
+.bay-views button.on { background: var(--brown); color: var(--cream); }
+.bay-views svg { width: 22px; height: 22px; flex: none; }
+.bay-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.bay-steps button { all: unset; cursor: pointer; display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px; border: 2px solid var(--line2); border-radius: 14px; font-weight: 800; font-size: 14px; }
+.bay-steps i, .bay-caps b { font-style: normal; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; flex: none; }
+.bay-steps i { background: var(--line); }
+.bay-steps .on { border-color: var(--brown); background: #fff2d8; }
+.bay-steps .on i { background: var(--brown); color: var(--cream); }
+#bay-card > * { min-width: 0; }
+.bay-two { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 40px; align-items: center; }
+.bay-draw { display: grid; gap: 6px; justify-items: center; min-width: 0; }
+.bay-draw svg { display: block; height: auto; }
+#bay { width: 490px; max-width: 100%; }
+#bay-side { width: min(860px, 52vw); background: #fbf1dc; border-radius: 14px; }
+.bay-caps { display: grid; gap: 10px; }
+.bay-caps button { all: unset; cursor: pointer; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 10px; align-items: center; color: #c9b08c; font-size: 15px; }
+.bay-caps b { border: 2px solid currentColor; }
+.bay-caps .done { color: var(--brown); }
+.bay-caps .now { color: var(--brown); font-weight: 800; font-size: 17px; }
+#bay-card [data-l], #bay-card [data-s0] { transition: opacity .25s; }
+@media (max-width: 900px) { .bay-two { grid-template-columns: minmax(0, 1fr); gap: 20px; } #bay-side { width: 100%; } }
+@media (max-width: 600px) { .bay-steps button { justify-content: center; padding: 8px 4px; } .bay-steps span { display: none; } .bay-views button { font-size: 15px; } }
 .steps { counter-reset: s; display: grid; gap: 10px; }
 .step { display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 12px; align-items: start; }
 .step::before { counter-increment: s; content: counter(s); font: 400 15px var(--f-head); width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: var(--mustard); border: 2px solid var(--brown); }
@@ -423,29 +449,22 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
 
   <!-- ================= WINDOW ================= -->
   <section class="view" id="v-window" hidden>
-    <div class="cols">
-      <section class="card">
-        <div class="ch"><h2>Rear bay from above</h2><span class="pill ok">hole 700 × 500</span></div>
-        <span class="swipe">↔ Swipe the drawing</span>
-        <div class="draw"><svg id="bay" viewBox="-230 -200 1420 1340" style="min-width:520px" role="img" aria-label="Rear bay with hole, wooden frame, hood and inner frame"></svg></div>
-      </section>
-      <section class="card">
-        <h2>What the lines mean</h2>
-        <div class="keys">
-          <div class="key"><svg viewBox="0 0 54 22"><rect x="20" y="0" width="12" height="22" fill="#c4452a"/></svg><span><b>Cross members.</b> Steel beams under the roof skin, 660 mm apart. Stay untouched.</span></div>
-          <div class="key"><svg viewBox="0 0 54 22"><rect x="10" y="2" width="34" height="18" rx="3" fill="#8cc3d9"/></svg><span><b>The hole:</b> 700 across the van × 500 along it. The only thing you cut.</span></div>
-          <div class="key"><svg viewBox="0 0 54 22"><rect x="3" y="3" width="48" height="16" fill="none" stroke="#b07a3c" stroke-width="5" opacity=".7"/></svg><span><b>Wooden frame,</b> glued under the roof around the hole. It fills the 80 mm between hole and member.</span></div>
-          <div class="key"><svg viewBox="0 0 54 22"><rect x="4" y="3" width="46" height="16" rx="4" fill="none" stroke="#3b2314" stroke-width="2" stroke-dasharray="7 4"/></svg><span><b>Hood</b> (dashed), 815 × 583. The window on the roof outside. Its rim reaches 41–57 mm past the hole edge and seals there.</span></div>
-          <div class="key"><svg viewBox="0 0 54 22"><rect x="2" y="2" width="50" height="18" fill="none" stroke="#8a6a4e" stroke-width="2" stroke-dasharray="2 3"/></svg><span><b>Inner frame</b> (dotted), 872 × 610. The trim on the ceiling inside, with the blinds. It screws to the hood through the hole.</span></div>
+    <section class="card" id="bay-card">
+      <div class="ch"><h2>Rear bay, step by step</h2><span class="pill ok">hole 700 × 500</span></div>
+      <div class="bay-views">
+        <button type="button" data-bay-view="above"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="8" y="7" width="8" height="10" rx="1.5" fill="currentColor" opacity=".55"/></svg>From above</button>
+        <button type="button" data-bay-view="side"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 15 H22 M4 18 H9 M15 18 H20" stroke="currentColor" stroke-width="2.2"/><path d="M6 15 C7 7 17 7 18 15" fill="currentColor" opacity=".55"/></svg>From the side</button>
+      </div>
+      <div class="bay-steps" id="bay-steps"></div>
+      <div class="bay-two">
+        <div class="bay-draw">
+          <svg id="bay" viewBox="-115 -100 890 1160" role="img" aria-label="Rear bay from above: beams, hole, wooden frame, hood and inner frame"></svg>
+          <svg id="bay-side" viewBox="-150 -250 1160 500" role="img" aria-label="Rear bay cut open from the side: hood on top, roof and wood, trim below"></svg>
+          <p class="note" id="bay-nts">Seen from the side, heights not to scale.</p>
         </div>
-        <dl class="kv">
-          <dt>The two “80”</dt><dd>80 mm hole edge → member</dd>
-          <dt>Inner frame to member</dt><dd>~25 mm per side</dd>
-          <dt>Roof skin + wooden frame</dt><dd>must be 25–60 mm</dd>
-        </dl>
-        <p class="note">700 × 500 already is the hole size (Ausschnittmass). No extra room for mounting: the hood and the inner frame are bigger on purpose and clamp the roof between them.</p>
-      </section>
-    </div>
+        <div class="bay-caps" id="bay-caps"></div>
+      </div>
+    </section>
     <div class="cols even">
       <section class="card">
         <h2>Build steps</h2>
@@ -843,45 +862,76 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     el("text", { x: 2490, y: MID + 20, "text-anchor": "middle", "font-size": 56, fill: C.ink }, svg, "window");
   })();
 
-  /* ---------- rear bay detail ---------- */
+  /* ---------- rear bay: five build steps, from above or from the side (picked 29.11., window-bay v2 A) ----------
+     mm: x along the van from the front member's rear face, y across; data-l = the step a layer appears in */
   (function drawBay() {
-    const bay = $("bay"), GAP = 660, ACR = 1000, cx = GAP / 2, cy = ACR / 2;
-    const C = { roof: "#efe0c2", rib: "#c4452a", ribInk: "#a3361f", ink: "#3b2314", muted: "#8a6a4e", glass: "#8cc3d9", wood: "#b07a3c" };
-    const dim = (x1, x2, y, label, color) => {
-      el("line", { x1, y1: y, x2, y2: y, stroke: color, "stroke-width": 3 }, bay);
-      [x1, x2].forEach(x => el("line", { x1: x, y1: y - 16, x2: x, y2: y + 16, stroke: color, "stroke-width": 3 }, bay));
-      el("text", { x: (x1 + x2) / 2, y: y - 14, "text-anchor": "middle", "font-size": 30, fill: color }, bay, label);
-    };
-    el("rect", { x: -170, y: 0, width: GAP + 340, height: ACR, fill: C.roof }, bay);
-    el("rect", { x: -60, y: 0, width: 60, height: ACR, fill: C.rib }, bay);
-    el("rect", { x: GAP, y: 0, width: 60, height: ACR, fill: C.rib }, bay);
-    el("text", { x: -30, y: ACR + 46, "text-anchor": "middle", "font-size": 28, fill: C.ribInk }, bay, "member");
-    el("text", { x: GAP + 30, y: ACR + 46, "text-anchor": "middle", "font-size": 28, fill: C.ribInk }, bay, "member");
-    el("line", { x1: 40, y1: -150, x2: 300, y2: -150, stroke: C.muted, "stroke-width": 4 }, bay);
-    el("path", { d: "M40 -150 l26 -14 v28 z", fill: C.muted }, bay);
-    el("text", { x: 320, y: -140, "font-size": 30, fill: C.muted }, bay, "front of the van");
-    dim(0, GAP, -70, "660 between members", C.ink);
-    const hl = 500, hw = 700, hx0 = cx - hl / 2, hy0 = cy - hw / 2;
-    el("rect", { x: hx0 - 35, y: hy0 - 35, width: hl + 70, height: hw + 70, fill: "none", stroke: C.wood, "stroke-width": 60, opacity: 0.35, rx: 4 }, bay);
-    el("rect", { x: cx - 305, y: cy - 436, width: 610, height: 872, fill: "none", stroke: C.muted, "stroke-width": 4, "stroke-dasharray": "3 7" }, bay);
-    el("rect", { x: cx - 291.5, y: cy - 407.5, width: 583, height: 815, fill: "none", stroke: C.ink, "stroke-width": 5, "stroke-dasharray": "24 12", rx: 30 }, bay);
-    el("rect", { x: hx0, y: hy0, width: hl, height: hw, fill: C.glass, rx: 10 }, bay);
-    el("text", { x: cx, y: cy - 30, "text-anchor": "middle", "font-size": 40, fill: C.ink }, bay, "HOLE");
-    el("text", { x: cx, y: cy + 20, "text-anchor": "middle", "font-size": 34, fill: C.ink }, bay, "700 across");
-    el("text", { x: cx, y: cy + 60, "text-anchor": "middle", "font-size": 34, fill: C.ink }, bay, "500 along");
-    dim(0, hx0, 985, "80", C.ribInk); dim(hx0 + hl, GAP, 985, "80", C.ribInk);
-    [hx0, hx0 + hl].forEach(x => el("line", { x1: x, y1: hy0 + hw, x2: x, y2: 985, stroke: C.ribInk, "stroke-width": 2, "stroke-dasharray": "4 6" }, bay));
-    dim(hx0, hx0 + hl, cy + 150, "500", C.ink);
-    const lab = (y, ty, t1, t2, color) => {
-      el("line", { x1: GAP + 62, y1: y, x2: GAP + 112, y2: ty - 8, stroke: color, "stroke-width": 2 }, bay);
-      el("text", { x: GAP + 120, y: ty, "font-size": 26, fill: color }, bay, t1);
-      el("text", { x: GAP + 120, y: ty + 30, "font-size": 24, fill: C.muted }, bay, t2);
-    };
-    lab(cy - 436, 40, "inner frame 872×610", "dotted · ceiling inside", C.muted);
-    lab(cy - 407.5, 150, "hood 815×583", "dashed · on the roof", C.ink);
-    lab(hy0 - 35, 260, "wooden frame", "glued inside", C.wood);
+    const C = { roof: "#efe0c2", rib: "#c4452a", ink: "#3b2314", muted: "#8a6a4e", glass: "#8cc3d9", wood: "#b07a3c", woodf: "#dcc196" };
+    const GAP = 660, ACR = 1000, HX0 = 80, HX1 = 580, HY0 = 150, HY1 = 850;
+    const STEPS = [["Beams", "Two steel beams, 660 apart. Never cut them."],
+                   ["Cut", "Cut the hole: 700 across, 500 along."],
+                   ["Wood", "Glue wood around it: 80 mm to each beam."],
+                   ["Hood", "The hood sits on the roof outside: 815 × 583."],
+                   ["Trim", "Trim with blinds inside: 872 × 610. It screws to the hood and clamps roof + wood (25–60 mm)."]];
+    const dim = (x1, x2, y, label, col, fs = 34) =>
+      `<path d="M${x1} ${y} H${x2} M${x1} ${y - 16} v32 M${x2} ${y - 16} v32" stroke="${col}" stroke-width="4" fill="none"/>` +
+      `<text x="${(x1 + x2) / 2}" y="${y - 14}" text-anchor="middle" font-size="${fs}" font-weight="700" fill="${col}">${label}</text>`;
+    $("bay").innerHTML = `
+      <path d="M40 -60 h200" stroke="${C.muted}" stroke-width="5"/><path d="M30 -60 l28 -15 v30 z" fill="${C.muted}"/>
+      <text x="260" y="-48" font-size="34" fill="${C.muted}">front</text>
+      <rect x="-110" y="0" width="${GAP + 220}" height="${ACR}" fill="${C.roof}"/>
+      <g data-l="1"><rect x="-60" y="0" width="60" height="${ACR}" fill="${C.rib}"/><rect x="${GAP}" y="0" width="60" height="${ACR}" fill="${C.rib}"/>${dim(0, GAP, 1050, "660", C.ink)}</g>
+      <g data-l="3"><path fill-rule="evenodd" fill="${C.woodf}" d="M0 70 H${GAP} V930 H0 Z M${HX0} ${HY0} V${HY1} H${HX1} V${HY0} Z"/></g>
+      <g data-l="2"><rect x="${HX0}" y="${HY0}" width="${HX1 - HX0}" height="${HY1 - HY0}" rx="10" fill="${C.glass}"/>
+        <text x="330" y="485" text-anchor="middle" font-size="54" font-weight="700" fill="${C.ink}">CUT</text>
+        <text x="330" y="545" text-anchor="middle" font-size="40" fill="${C.ink}">700 × 500</text></g>
+      <g data-l="5"><rect x="25" y="64" width="610" height="872" fill="none" stroke="${C.muted}" stroke-width="6" stroke-dasharray="1 11" stroke-linecap="round"/></g>
+      <g data-l="4"><rect x="38.5" y="92.5" width="583" height="815" rx="30" fill="none" stroke="${C.ink}" stroke-width="7" stroke-dasharray="26 13"/></g>`;
+    // side cut along the van, same mm in x; heights drawn bigger than real so the layers can be told apart
+    $("bay-side").innerHTML = `
+      <rect x="-110" y="-2" width="190" height="9" fill="${C.muted}"/><rect x="580" y="-2" width="240" height="9" fill="${C.muted}"/>
+      <g data-s0><rect x="80" y="-2" width="500" height="9" fill="${C.muted}"/></g>
+      <text x="-140" y="-36" font-size="30" fill="${C.muted}">roof skin</text>
+      <g data-l="1"><rect x="-60" y="7" width="60" height="70" fill="${C.rib}"/><rect x="${GAP}" y="7" width="60" height="70" fill="${C.rib}"/>
+        <text x="-140" y="130" font-size="30" font-weight="700" fill="${C.rib}">beam</text>
+        <text x="700" y="130" font-size="30" font-weight="700" fill="${C.rib}">beam</text></g>
+      <g data-l="2">${dim(HX0, HX1, 200, "cut 500", C.ink, 30)}</g>
+      <g data-l="3"><rect x="0" y="7" width="80" height="34" fill="${C.woodf}" stroke="${C.wood}" stroke-width="3"/>
+        <rect x="580" y="7" width="80" height="34" fill="${C.woodf}" stroke="${C.wood}" stroke-width="3"/>
+        ${dim(0, HX0, 200, "80", C.wood, 30)}${dim(HX1, GAP, 200, "80", C.wood, 30)}
+        <path d="M735 30 H668" stroke="${C.wood}" stroke-width="3"/><text x="745" y="40" font-size="30" font-weight="700" fill="${C.wood}">wood</text></g>
+      <g data-l="4"><path d="M38.5 -14 C60 -150 600 -150 621.5 -14 Z" fill="#f3e6c9" stroke="${C.ink}" stroke-width="7"/>
+        <path d="M110 -40 C140 -110 520 -110 550 -40" fill="none" stroke="${C.glass}" stroke-width="16" stroke-linecap="round"/>
+        <rect x="38.5" y="-16" width="42" height="14" fill="${C.ink}"/><rect x="579" y="-16" width="42" height="14" fill="${C.ink}"/>
+        <text x="330" y="-165" text-anchor="middle" font-size="30" font-weight="700" fill="${C.ink}">hood · outside</text></g>
+      <g data-l="5"><path d="M25 41 H96 V-14 M635 41 H564 V-14" fill="none" stroke="${C.muted}" stroke-width="12" stroke-linejoin="round"/>
+        <path d="M96 41 H564" stroke="${C.muted}" stroke-width="3" stroke-dasharray="10 8"/>
+        <path d="M88 -16 V48 M572 -16 V48" stroke="${C.ink}" stroke-width="5"/>
+        <path d="M330 72 V50" stroke="${C.muted}" stroke-width="3"/>
+        <text x="330" y="100" text-anchor="middle" font-size="30" fill="${C.muted}">trim + blinds · inside</text>
+        <path d="M880 -2 h20 v43 h-20" stroke="${C.ink}" stroke-width="4" fill="none"/>
+        <text x="910" y="30" font-size="28" font-weight="700" fill="${C.ink}">25–60</text></g>`;
+    $("bay-steps").innerHTML = STEPS.map(([t], i) => `<button type="button" data-bay-step="${i + 1}"><i>${i + 1}</i><span>${t}</span></button>`).join("");
+    $("bay-caps").innerHTML = STEPS.map(([, d], i) => `<button type="button" data-bay-step="${i + 1}"><b>${i + 1}</b><span>${d}</span></button>`).join("");
+    const card = $("bay-card");
+    let view = "above", step = STEPS.length;
+    function show() {
+      card.querySelectorAll("[data-bay-view]").forEach(b => b.classList.toggle("on", b.dataset.bayView === view));
+      $("bay").toggleAttribute("hidden", view !== "above");
+      $("bay-side").toggleAttribute("hidden", view !== "side");
+      $("bay-nts").hidden = view !== "side";
+      card.querySelectorAll("[data-l]").forEach(g => { g.style.opacity = +g.dataset.l > step ? 0 : 1; });
+      card.querySelectorAll("[data-s0]").forEach(g => { g.style.opacity = step > 1 ? 0 : 1; });
+      card.querySelectorAll("#bay-steps [data-bay-step]").forEach(b => b.classList.toggle("on", +b.dataset.bayStep === step));
+      card.querySelectorAll("#bay-caps [data-bay-step]").forEach(b => { const n = +b.dataset.bayStep; b.className = n < step ? "done" : n === step ? "now" : ""; });
+    }
+    card.addEventListener("click", e => {
+      const v = e.target.closest("[data-bay-view]"), st = e.target.closest("[data-bay-step]");
+      if (v) view = v.dataset.bayView;
+      if (st) step = +st.dataset.bayStep;
+      if (v || st) show();
+    });
+    show();
   })();
-
 
   /* ---------- tabs via #hash ---------- */
   /* ---------- messages (Supabase: public read, posting needs the van code) ---------- */
