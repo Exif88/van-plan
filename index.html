@@ -619,7 +619,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
               <text x="110" y="146" font-size="19" font-weight="800" fill="#3b2314">Engine</text><text x="110" y="168" font-size="14" fill="#8a6a4e">while we drive</text>
               <path d="M250 152 H330" stroke="#3b2314" stroke-width="4"/><path d="M326 144 l10 8 -10 8" fill="#3b2314"/>
               <rect x="340" y="122" width="230" height="60" rx="14" fill="#fff7e6" stroke="#3b2314" stroke-width="3"/>
-              <text x="360" y="148" font-size="17" font-weight="800" fill="#3b2314">Booster</text><text x="360" y="170" font-size="14" fill="#e8892b" font-weight="800">to buy, ~CHF 189</text>
+              <text x="360" y="148" font-size="17" font-weight="800" fill="#3b2314">Booster</text><text x="360" y="170" font-size="14" fill="#e8892b" font-weight="800">to buy, CHF 259</text>
               <!-- campsite row -->
               <g opacity=".6"><path d="M40 228 v-14 M64 228 v-14 M30 228 h44 v14 a22 22 0 0 1 -44 0z M52 264 v14" stroke="#3b2314" stroke-width="4" fill="none" stroke-linecap="round"/>
               <text x="110" y="240" font-size="19" font-weight="800" fill="#3b2314">Campsite</text><text x="110" y="262" font-size="14" fill="#8a6a4e">plug-in, maybe</text>
@@ -636,7 +636,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
           </svg></div>
           <ol class="pw-points">
             <li><b>The sun fills the battery through the solar charger from the old van.</b> It's big enough, so we keep it. <span class="pwt ok">Decided</span></li>
-            <li><b>While we drive, the engine fills it too.</b> That needs one small extra box, a booster. <span class="pwt ok">Decided</span> <span class="pwt cl">Claude suggests: Unitura 30 A, CHF 189</span></li>
+            <li><b>While we drive, the engine fills it too.</b> That needs one small extra box, a booster. <span class="pwt ok">Decided: Unitura 50 A, CHF 259, engine only</span></li>
             <li><b>A bigger battery changes nothing here.</b> It just takes a bit longer to fill.</li>
             <li><b>Wire the two panels one after the other.</b> Then they keep charging on hot days and start earlier on grey mornings. <span class="pwt cl">Claude suggests</span></li>
           </ol>
@@ -644,7 +644,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
         <div class="pw-strip">
           <div><b>We have</b><span>Solar charger ML2430, 2 panels</span></div>
           <div><b>To buy</b><span>Booster for driving</span></div>
-          <div><b>Still open</b><span>Charging at campsites? Ask autosolar which booster</span></div>
+          <div><b>Still open</b><span>Charging at campsites?</span></div>
         </div>
         <details class="pw-more">
           <summary>Panels side by side or one after the other?</summary>
@@ -939,6 +939,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     { t: "Plug-in charging at campsites (shore power)", a: "power", kind: "decision", s: "decide" },
     { t: "Call autosolar.ch about the battery (Mon 30.11.), then email them the questions", a: "power", s: "done", who: "d", date: "2026-12-07" },
     { t: "We build the electrics ourselves, autosolar does not install them", a: "power", kind: "decision", s: "done", date: "2026-12-07" },
+    { t: "Charging while driving: Unitura Ladebooster mit MPPT 50 A (CHF 259) on the engine only; the ML2430 keeps the solar", a: "power", kind: "decision", s: "done", date: "2026-12-07" },
     { t: "Which electric roof fan with ventilator", a: "roof", kind: "decision", s: "decide" },
     { t: "Water kettle on board?", a: "power", kind: "decision", s: "decide" },
     { t: "Inside power: a fuse box, 230 V and 12 V sockets, USB (Dani)", a: "power", kind: "decision", s: "decide" },
@@ -982,7 +983,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     ["buy", "MPK VisionStar L Pro 70 × 50", "window", "?", 1, null],
     ["buy", "Electric roof fan with ventilator", "roof", "?", 1, null],
     ["decide", "New house battery (Unitura 314 Ah or Südbatterie GM 180 Ah)", "power", "autosolar.ch", 1, null],
-    ["decide", "DC-DC booster 30 A for charging while driving (Claude suggests: Unitura 12 V 30 A isolated)", "power", "autosolar.ch", 1, 189],
+    ["buy", "Unitura Ladebooster mit MPPT 50 A, for charging while driving (engine only, with D+ signal)", "power", "autosolar.ch", 1, 259],
   ];
   const PARTS = [ // status, part, note, price paid
     ["move", "2 × AutoSolar 160 W mono panel", "Back on the new roof, between fan and window", "320"],
@@ -991,11 +992,12 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     ["open", "Inverter 600 W, 12 V → 230 V pure sine", "", "270"],
     ["open", "2 × solar spoiler mount, white", "", "153"],
     ["open", "MC4 Y-cable set", "", "32"],
-    ["move", "Solar charge controller: autosolar MPPT ML2430 (30 A)", "Stays, already set to LiFePO4. Unless autosolar advises against it", "?"],
+    ["move", "Solar charge controller: autosolar MPPT ML2430 (30 A)", "Stays and keeps charging from the sun, already set to LiFePO4. autosolar confirmed it works (07.12.)", "?"],
     ["open", "Battery charger (the “converter”)", "Model not known yet", "?"],
     ["not reused", "Roof window 50 × 50", "The new van gets the 70 × 50 and an electric fan", "–"],
   ];
   const JOURNAL = [ // newest first; img = file in img/
+    { date: "2026-12-07", a: "power", title: "Booster: the 50 A, on the engine only", text: "autosolar recommended the Unitura Ladebooster mit MPPT 50 A (CHF 259), for the engine and the panels together. We buy the same box, but it only charges from the engine; the ML2430 keeps charging from the sun. Same price, and two separate chargers are more robust: if one fails, the other still works. About 50 Ah per hour of driving." },
     { date: "2026-12-07", a: "power", title: "autosolar answered, we build it ourselves", text: "After the call Dani emailed autosolar the questions about the two batteries, charging while driving and what comes after the battery. Pascal answered every one. They offered to do the installation; we build the electrics ourselves." },
     { date: "2026-11-29", a: "power", title: "How our power works, in simple words", text: "The Battery & electrics tab now starts with the two halves: filling the battery (sun, engine, maybe campsite) and using the power (fuses, 12 V, 230 V). Tags show what we decided and what is only Claude's suggestion." },
     { date: "2026-11-29", a: "power", title: "The ML2430 stays", text: "No money where we don't have to spend it: the ML2430 from the old van keeps charging from the sun, unless autosolar advises against it on Monday. It is already set to LiFePO4. For charging while driving we ask autosolar which booster they recommend." },
