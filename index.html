@@ -937,7 +937,8 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     { t: "Liontron 100 Ah: sell it (Alex) or keep it as a swap-in backup (Dani)", a: "power", kind: "decision", s: "decide", who: "b" },
     { t: "Heating: something that runs on gas", a: "power", kind: "decision", s: "decide" },
     { t: "Plug-in charging at campsites (shore power)", a: "power", kind: "decision", s: "decide" },
-    { t: "Call autosolar.ch about the battery (Mon 30.11.)", a: "power", s: "check", who: "d" },
+    { t: "Call autosolar.ch about the battery (Mon 30.11.), then email them the questions", a: "power", s: "done", who: "d", date: "2026-12-07" },
+    { t: "We build the electrics ourselves, autosolar does not install them", a: "power", kind: "decision", s: "done", date: "2026-12-07" },
     { t: "Which electric roof fan with ventilator", a: "roof", kind: "decision", s: "decide" },
     { t: "Water kettle on board?", a: "power", kind: "decision", s: "decide" },
     { t: "Inside power: a fuse box, 230 V and 12 V sockets, USB (Dani)", a: "power", kind: "decision", s: "decide" },
@@ -995,6 +996,7 @@ textarea:focus, .lock input:focus { outline: 3px solid var(--orange); outline-of
     ["not reused", "Roof window 50 × 50", "The new van gets the 70 × 50 and an electric fan", "–"],
   ];
   const JOURNAL = [ // newest first; img = file in img/
+    { date: "2026-12-07", a: "power", title: "autosolar answered, we build it ourselves", text: "After the call Dani emailed autosolar the questions about the two batteries, charging while driving and what comes after the battery. Pascal answered every one. They offered to do the installation; we build the electrics ourselves." },
     { date: "2026-11-29", a: "power", title: "How our power works, in simple words", text: "The Battery & electrics tab now starts with the two halves: filling the battery (sun, engine, maybe campsite) and using the power (fuses, 12 V, 230 V). Tags show what we decided and what is only Claude's suggestion." },
     { date: "2026-11-29", a: "power", title: "The ML2430 stays", text: "No money where we don't have to spend it: the ML2430 from the old van keeps charging from the sun, unless autosolar advises against it on Monday. It is already set to LiFePO4. For charging while driving we ask autosolar which booster they recommend." },
     { date: "2026-11-29", a: "power", title: "Solar charger: it's the ML2430", text: "The type sticker says ML2430: 30 A, up to 400 W of solar at 12 V. It charged the Liontron fine. The red fault light in the photo was from a day the battery had run empty and the Liontron switched itself off to protect itself. Fixed now, but it should cut off before that happens." },
